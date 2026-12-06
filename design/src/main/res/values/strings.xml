@@ -372,3 +372,4 @@
 <string name="shortcut_start_long">Start Clash service</string>
 <string name="shortcut_stop_short">Stop Clash</string>
 <string name="shortcut_stop_long">Stop Clash service</string>
+    </resources>

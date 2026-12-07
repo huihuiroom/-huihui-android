@@ -2,6 +2,7 @@
 <layout xmlns:android="http://schemas.android.com/apk/res/android">
     <data>
         <variable name="versionName" type="String" />
+        <variable name="self" type="com.github.kr328.clash.design.Design<*>" />
     </data>
 
     <androidx.coordinatorlayout.widget.CoordinatorLayout
@@ -137,7 +138,7 @@
                         <View
                             android:layout_width="24dp"
                             android:layout_height="24dp"
-                            android:background="@drawable/ic_baseline_document" />
+                            android:background="@drawable/ic_outline_article" />
 
                         <TextView
                             android:layout_width="0dp"
@@ -195,7 +196,7 @@
                         <View
                             android:layout_width="24dp"
                             android:layout_height="24dp"
-                            android:background="@drawable/ic_baseline_save" />
+                            android:background="@drawable/ic_outline_info" />
 
                         <TextView
                             android:layout_width="0dp"

@@ -41,7 +41,7 @@
                     android:id="@+id/footer_update_button"
                     android:layout_width="match_parent"
                     android:layout_height="52dp"
-                    android:background="@drawable/bg_settings_group"
+                    android:background="#6C5CE7"
                     android:clickable="true"
                     android:focusable="true"
                     android:gravity="center"

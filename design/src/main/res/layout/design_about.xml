@@ -67,13 +67,13 @@
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
                     android:layout_marginTop="28dp"
-                    android:background="#FFFFFF"
+                    android:background="@drawable/bg_settings_group"
                     android:orientation="vertical"
                     android:paddingVertical="6dp">
 
                     <LinearLayout
                         android:layout_width="match_parent"
-                        android:layout_height="58dp"
+                        android:layout_height="60dp"
                         android:gravity="center_vertical"
                         android:orientation="horizontal"
                         android:paddingHorizontal="18dp">
@@ -102,7 +102,7 @@
 
                     <LinearLayout
                         android:layout_width="match_parent"
-                        android:layout_height="58dp"
+                        android:layout_height="60dp"
                         android:gravity="center_vertical"
                         android:orientation="horizontal"
                         android:paddingHorizontal="18dp">
@@ -131,7 +131,7 @@
 
                     <LinearLayout
                         android:layout_width="match_parent"
-                        android:layout_height="58dp"
+                        android:layout_height="60dp"
                         android:gravity="center_vertical"
                         android:orientation="horizontal"
                         android:paddingHorizontal="18dp">
@@ -160,7 +160,7 @@
 
                     <LinearLayout
                         android:layout_width="match_parent"
-                        android:layout_height="58dp"
+                        android:layout_height="60dp"
                         android:gravity="center_vertical"
                         android:orientation="horizontal"
                         android:paddingHorizontal="18dp">
@@ -189,7 +189,7 @@
 
                     <LinearLayout
                         android:layout_width="match_parent"
-                        android:layout_height="58dp"
+                        android:layout_height="60dp"
                         android:gravity="center_vertical"
                         android:orientation="horizontal"
                         android:paddingHorizontal="18dp">
@@ -221,7 +221,7 @@
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
                     android:layout_marginTop="18dp"
-                    android:background="#FFFFFF"
+                    android:background="@drawable/bg_settings_group"
                     android:gravity="center"
                     android:orientation="vertical"
                     android:paddingHorizontal="16dp"

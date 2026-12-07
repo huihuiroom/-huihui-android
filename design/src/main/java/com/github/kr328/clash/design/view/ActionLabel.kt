@@ -1,7 +1,9 @@
 package com.github.kr328.clash.design.view
 
 import android.content.Context
+import android.graphics.Color
 import android.graphics.drawable.Drawable
+import android.graphics.drawable.GradientDrawable
 import android.util.AttributeSet
 import android.view.View
 import android.widget.FrameLayout
@@ -44,6 +46,20 @@ class ActionLabel @JvmOverloads constructor(
     }
 
     init {
+        val density = resources.displayMetrics.density
+
+        background = GradientDrawable().apply {
+            shape = GradientDrawable.RECTANGLE
+            setColor(Color.WHITE)
+            cornerRadius = 20f * density
+        }
+
+        binding.textView.setTextColor(Color.rgb(47, 36, 64))
+        binding.textView.textSize = 15f
+        binding.textView.setTypeface(null, android.graphics.Typeface.BOLD)
+        binding.subtextView.setTextColor(Color.rgb(138, 125, 163))
+        binding.subtextView.textSize = 12f
+
         context.theme.obtainStyledAttributes(
             attributeSet,
             R.styleable.ActionLabel,

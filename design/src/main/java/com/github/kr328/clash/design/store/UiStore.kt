@@ -41,6 +41,11 @@ class UiStore(context: Context) {
         defaultValue = false,
     )
 
+    var disclaimerAccepted: Boolean by store.boolean(
+        key = "disclaimer_accepted",
+        defaultValue = false,
+    )
+
     var proxyExcludeNotSelectable by store.boolean(
         key = "proxy_exclude_not_selectable",
         defaultValue = false,

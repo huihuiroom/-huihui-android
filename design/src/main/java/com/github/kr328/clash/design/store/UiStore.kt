@@ -1,6 +1,7 @@
 package com.github.kr328.clash.design.store
 
 import android.content.ComponentName
+import android.content.Context
 import android.content.pm.PackageManager
 import com.github.kr328.clash.common.store.Store
 import com.github.kr328.clash.common.store.asStoreProvider

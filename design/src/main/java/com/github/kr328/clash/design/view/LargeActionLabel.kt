@@ -72,6 +72,12 @@ class LargeActionLabel @JvmOverloads constructor(
         }
 
         foreground = context.selectableItemBackground
+        binding.textView.setTextColor(Color.rgb(57, 43, 80))
+        binding.textView.textSize = 15f
+        binding.textView.setTypeface(null, android.graphics.Typeface.BOLD)
+
+        binding.subtextView.setTextColor(Color.rgb(138, 123, 165))
+        binding.subtextView.textSize = 12f
 
         context.theme.obtainStyledAttributes(
             attributeSet,

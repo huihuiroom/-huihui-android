@@ -1,7 +1,9 @@
 package com.github.kr328.clash.design.view
 
 import android.content.Context
+import android.graphics.Color
 import android.graphics.drawable.Drawable
+import android.graphics.drawable.GradientDrawable
 import android.util.AttributeSet
 import android.view.View
 import android.widget.FrameLayout
@@ -19,6 +21,7 @@ class LargeActionLabel @JvmOverloads constructor(
     @AttrRes defStyleAttr: Int = 0,
     @StyleRes defStyleRes: Int = 0
 ) : FrameLayout(context, attributeSet, defStyleAttr, defStyleRes) {
+
     private val binding = ComponentLargeActionLabelBinding
         .inflate(context.layoutInflater, this, true)
 
@@ -54,8 +57,21 @@ class LargeActionLabel @JvmOverloads constructor(
         ) {
             isFocusable = focusable(true)
             isClickable = clickable(true)
-            background = background() ?: context.selectableItemBackground
         }
+
+        val density = resources.displayMetrics.density
+
+        background = GradientDrawable().apply {
+            shape = GradientDrawable.RECTANGLE
+            setColor(Color.WHITE)
+            cornerRadius = 18f * density
+            setStroke(
+                (1f * density).toInt(),
+                Color.rgb(238, 231, 248)
+            )
+        }
+
+        foreground = context.selectableItemBackground
 
         context.theme.obtainStyledAttributes(
             attributeSet,

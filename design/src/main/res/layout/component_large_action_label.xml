@@ -6,10 +6,8 @@
         android:layout_gravity="center_vertical"
         android:gravity="center_vertical"
         android:orientation="horizontal"
-        android:background="@drawable/bg_home_action_label"
-        android:paddingVertical="13dp">
-
-            <View
+        android:paddingVertical="@dimen/large_item_padding_vertical">
+    <View
         android:id="@+id/icon_view"
         android:layout_width="@dimen/large_item_header_component_size"
         android:layout_height="@dimen/large_item_header_component_size"
@@ -25,17 +23,14 @@
             android:id="@+id/text_view"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:textColor="#392B50"
-            android:textSize="15sp"
-            android:textStyle="bold" />
+            android:textAppearance="@style/TextAppearance.MaterialComponents.Body1" />
 
         <TextView
             android:id="@+id/subtext_view"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:layout_marginTop="5dp"
-            android:textColor="#8A7BA5"
-            android:textSize="12sp" />
+            android:layout_marginTop="@dimen/large_item_text_margin"
+            android:textAppearance="@style/TextAppearance.MaterialComponents.Body2" />
     </LinearLayout>
-</LinearLayout>
-</layout>
+</LinearLayout> 
+   </layout>

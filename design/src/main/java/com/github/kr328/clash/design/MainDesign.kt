@@ -89,6 +89,8 @@ class MainDesign(context: Context) : Design<MainDesign.Request>(context) {
 
     init {
         binding.self = this
+        binding.uploadText = "0 B"
+        binding.downloadText = "0 B"
     }
 
     fun request(request: Request) {

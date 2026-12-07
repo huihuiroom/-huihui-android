@@ -28,39 +28,73 @@
                 android:orientation="vertical"
                 android:paddingHorizontal="16dp"
                 android:paddingTop="@{(float) self.surface.insets.top + @dimen/toolbar_height}"
-                android:paddingBottom="@{self.surface.insets.bottom}">
+                android:paddingBottom="16dp">
 
-                <com.github.kr328.clash.design.view.ActionLabel
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginStart="4dp"
+                    android:layout_marginTop="10dp"
+                    android:layout_marginBottom="8dp"
+                    android:text="常规"
+                    android:textColor="#5E5570"
+                    android:textSize="13sp"
+                    android:textStyle="bold" />
+
+                <LinearLayout
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
-                    android:layout_marginVertical="8dp"
-                    android:onClick="@{() -> self.request(Request.StartApp)}"
-                    app:icon="@drawable/ic_baseline_settings"
-                    app:text="@string/app" />
+                    android:background="#FFFFFF"
+                    android:orientation="vertical"
+                    android:paddingVertical="4dp">
 
-                <com.github.kr328.clash.design.view.ActionLabel
+                    <com.github.kr328.clash.design.view.ActionLabel
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:onClick="@{() -> self.request(Request.StartApp)}"
+                        app:icon="@drawable/ic_baseline_settings"
+                        app:text="@string/app" />
+
+                    <com.github.kr328.clash.design.view.ActionLabel
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:onClick="@{() -> self.request(Request.StartNetwork)}"
+                        app:icon="@drawable/ic_baseline_dns"
+                        app:text="@string/network" />
+                </LinearLayout>
+
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginStart="4dp"
+                    android:layout_marginTop="18dp"
+                    android:layout_marginBottom="8dp"
+                    android:text="高级"
+                    android:textColor="#5E5570"
+                    android:textSize="13sp"
+                    android:textStyle="bold" />
+
+                <LinearLayout
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
-                    android:layout_marginVertical="8dp"
-                    android:onClick="@{() -> self.request(Request.StartNetwork)}"
-                    app:icon="@drawable/ic_baseline_dns"
-                    app:text="@string/network" />
+                    android:background="#FFFFFF"
+                    android:orientation="vertical"
+                    android:paddingVertical="4dp">
 
-                <com.github.kr328.clash.design.view.ActionLabel
-                    android:layout_width="match_parent"
-                    android:layout_height="wrap_content"
-                    android:layout_marginVertical="8dp"
-                    android:onClick="@{() -> self.request(Request.StartOverride)}"
-                    app:icon="@drawable/ic_baseline_extension"
-                    app:text="@string/override" />
+                    <com.github.kr328.clash.design.view.ActionLabel
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:onClick="@{() -> self.request(Request.StartOverride)}"
+                        app:icon="@drawable/ic_baseline_extension"
+                        app:text="@string/override" />
 
-                <com.github.kr328.clash.design.view.ActionLabel
-                    android:layout_width="match_parent"
-                    android:layout_height="wrap_content"
-                    android:layout_marginVertical="8dp"
-                    android:onClick="@{() -> self.request(Request.StartMetaFeature)}"
-                    app:icon="@drawable/ic_baseline_meta"
-                    app:text="@string/meta_features" />
+                    <com.github.kr328.clash.design.view.ActionLabel
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:onClick="@{() -> self.request(Request.StartMetaFeature)}"
+                        app:icon="@drawable/ic_baseline_meta"
+                        app:text="@string/meta_features" />
+                </LinearLayout>
 
             </LinearLayout>
         </com.github.kr328.clash.design.view.ObservableScrollView>

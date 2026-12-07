@@ -132,11 +132,11 @@
                         android:layout_height="34dp"
                         android:layout_weight="1"
                         android:gravity="center"
-                        android:background="@{mode == @string/proxy ? #6C5CE7 : @android:color/transparent}"
+                        android:background="#6C5CE7"
                         android:clickable="true"
                         android:onClick="@{() -> self.request(Request.OpenProxy)}"
                         android:text="代理"
-                        android:textColor="@{mode == @string/proxy ? #FFFFFF : #7A7285}"
+                        android:textColor="#FFFFFF"
                         android:textSize="13sp" />
 
                     <TextView

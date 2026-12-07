@@ -9,33 +9,39 @@
     <LinearLayout
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:gravity="center_vertical"
-        android:orientation="horizontal"
-        android:padding="@dimen/dialog_padding">
+        android:gravity="center_horizontal"
+        android:orientation="vertical"
+        android:padding="28dp">
 
         <View
             android:layout_width="@dimen/about_icon_size"
             android:layout_height="@dimen/about_icon_size"
             android:background="@drawable/ic_clash" />
 
-        <LinearLayout
-            android:layout_width="match_parent"
+        <TextView
+            android:layout_width="wrap_content"
             android:layout_height="wrap_content"
-            android:layout_marginStart="@dimen/about_text_margin"
-            android:orientation="vertical">
+            android:layout_marginTop="18dp"
+            android:text="@string/application_name"
+            android:textColor="#2F2440"
+            android:textSize="22sp"
+            android:textStyle="bold" />
 
-            <TextView
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:text="@string/application_name"
-                android:textAppearance="@style/TextAppearance.MaterialComponents.Body1" />
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="6dp"
+            android:text="@{versionName}"
+            android:textColor="#8A7DA3"
+            android:textSize="13sp" />
 
-            <TextView
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:layout_marginTop="@dimen/item_text_margin"
-                android:text="@{versionName}"
-                android:textAppearance="@style/TextAppearance.MaterialComponents.Body2" />
-        </LinearLayout>
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="10dp"
+            android:gravity="center"
+            android:text="一款基于 Clash Meta 的安卓客户端"
+            android:textColor="#8A7DA3"
+            android:textSize="13sp" />
     </LinearLayout>
 </layout>

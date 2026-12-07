@@ -26,7 +26,7 @@
 <dimen name="bottom_sheet_menu_items_padding">5dp</dimen>
 
 <!-- Large Item -->
-<dimen name="large_item_padding_vertical">15dp</dimen>
+<dimen name="large_item_padding_vertical">13dp</dimen>
 <dimen name="large_item_header_component_size">26dp</dimen>
 <dimen name="large_item_header_margin_horizontal">18dp</dimen>
 <dimen name="large_item_header_layout_size">64dp</dimen>
@@ -34,7 +34,7 @@
 <dimen name="large_item_text_margin">4dp</dimen>
 
 <!-- Common Item -->
-<dimen name="item_min_height">66dp</dimen>
+<dimen name="item_min_height">62dp</dimen>
 <dimen name="item_header_component_size">28dp</dimen>
 <dimen name="item_header_margin">17.5dp</dimen>
 <dimen name="item_tailing_component_size">30dp</dimen>
@@ -46,7 +46,7 @@
 <!-- Large Card -->
 <dimen name="large_action_card_radius">20dp</dimen>
 <dimen name="large_action_card_elevation">0dp</dimen>
-<dimen name="large_action_card_min_height">88dp</dimen>
+<dimen name="large_action_card_min_height">78dp</dimen>
 
 <!-- Tips -->
 <dimen name="tips_icon_size">25dp</dimen>

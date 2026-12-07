@@ -1,5 +1,6 @@
 package com.github.kr328.clash
 
+import android.app.AlertDialog
 import android.content.Intent
 import android.content.pm.PackageManager
 import android.os.Build
@@ -14,6 +15,7 @@ import com.github.kr328.clash.common.constants.Intents
 import com.github.kr328.clash.common.util.intent
 import com.github.kr328.clash.common.util.ticker
 import com.github.kr328.clash.design.MainDesign
+import com.github.kr328.clash.design.databinding.DialogDisclaimerBinding
 import com.github.kr328.clash.design.ui.ToastDuration
 import com.github.kr328.clash.util.startClashService
 import com.github.kr328.clash.util.stopClashService
@@ -28,6 +30,8 @@ import com.github.kr328.clash.design.R as DesignR
 
 class MainActivity : BaseActivity<MainDesign>() {
     override suspend fun main() {
+        showDisclaimerIfNeeded()
+
         val design = MainDesign(this)
 
         setContentDesign(design)
@@ -84,6 +88,25 @@ class MainActivity : BaseActivity<MainDesign>() {
                 }
             }
         }
+    }
+
+    private fun showDisclaimerIfNeeded() {
+        if (uiStore.disclaimerAccepted) return
+
+        val binding = DialogDisclaimerBinding.inflate(layoutInflater)
+
+        val dialog = AlertDialog.Builder(this)
+            .setView(binding.root)
+            .setCancelable(false)
+            .create()
+
+        dialog.setCanceledOnTouchOutside(false)
+        binding.agreeButton.setOnClickListener {
+            uiStore.disclaimerAccepted = true
+            dialog.dismiss()
+        }
+
+        dialog.show()
     }
 
     private suspend fun MainDesign.fetch() {

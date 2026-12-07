@@ -108,10 +108,6 @@ class MainActivity : BaseActivity<MainDesign>() {
         withClash {
             setForwarded(queryTrafficTotal())
         }
-        withClash {
-            val traffic = queryTrafficNow()
-            setTrafficNow(traffic, traffic)
-        }
     }
 
     private suspend fun MainDesign.startClash() {

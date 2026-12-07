@@ -5,6 +5,7 @@ import android.content.Intent
 import android.content.pm.PackageManager
 import android.os.Build
 import android.os.Bundle
+import android.view.LayoutInflater
 import androidx.activity.result.contract.ActivityResultContracts
 import androidx.activity.result.contract.ActivityResultContracts.RequestPermission
 import androidx.core.content.ContextCompat
@@ -15,7 +16,6 @@ import com.github.kr328.clash.common.constants.Intents
 import com.github.kr328.clash.common.util.intent
 import com.github.kr328.clash.common.util.ticker
 import com.github.kr328.clash.design.MainDesign
-import com.github.kr328.clash.design.databinding.DialogDisclaimerBinding
 import com.github.kr328.clash.design.ui.ToastDuration
 import com.github.kr328.clash.util.startClashService
 import com.github.kr328.clash.util.stopClashService
@@ -93,15 +93,16 @@ class MainActivity : BaseActivity<MainDesign>() {
     private fun showDisclaimerIfNeeded() {
         if (uiStore.disclaimerAccepted) return
 
-        val binding = DialogDisclaimerBinding.inflate(layoutInflater)
+        val view = LayoutInflater.from(this).inflate(DesignR.layout.dialog_disclaimer, null)
+        val agreeButton = view.findViewById<android.widget.TextView>(DesignR.id.agree_button)
 
         val dialog = AlertDialog.Builder(this)
-            .setView(binding.root)
+            .setView(view)
             .setCancelable(false)
             .create()
 
         dialog.setCanceledOnTouchOutside(false)
-        binding.agreeButton.setOnClickListener {
+        agreeButton.setOnClickListener {
             uiStore.disclaimerAccepted = true
             dialog.dismiss()
         }

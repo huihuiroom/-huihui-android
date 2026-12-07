@@ -108,6 +108,10 @@ class MainActivity : BaseActivity<MainDesign>() {
         withClash {
             setForwarded(queryTrafficTotal())
         }
+        withClash {
+            val traffic = queryTrafficNow()
+            setTrafficNow(traffic, traffic)
+        }
     }
 
     private suspend fun MainDesign.startClash() {
@@ -200,7 +204,7 @@ class MainActivity : BaseActivity<MainDesign>() {
             .setLongLabel(getString(DesignR.string.shortcut_stop_long))
             .setIcon(IconCompat.createWithResource(this, R.drawable.ic_toggle_off))
             .setIntent(
-                Intent(Intents.ACTION_STOP_CLASH)
+                Intent(Intents.ACTION_CLASH_REQUEST_STOP)
                     .setClassName(this, ExternalControlActivity::class.java.name)
                     .addFlags(flags)
             )

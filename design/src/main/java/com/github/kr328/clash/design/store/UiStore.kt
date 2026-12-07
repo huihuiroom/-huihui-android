@@ -1,7 +1,6 @@
 package com.github.kr328.clash.design.store
 
 import android.content.ComponentName
-import android.content.Context
 import android.content.pm.PackageManager
 import com.github.kr328.clash.common.store.Store
 import com.github.kr328.clash.common.store.asStoreProvider
@@ -38,6 +37,11 @@ class UiStore(context: Context) {
 
     var hideFromRecents: Boolean by store.boolean(
         key = "hide_from_recents",
+        defaultValue = false,
+    )
+
+    var disclaimerAccepted: Boolean by store.boolean(
+        key = "disclaimer_accepted",
         defaultValue = false,
     )
 

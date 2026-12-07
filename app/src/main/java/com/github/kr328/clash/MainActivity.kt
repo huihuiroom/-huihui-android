@@ -30,7 +30,7 @@ import com.github.kr328.clash.design.R as DesignR
 
 class MainActivity : BaseActivity<MainDesign>() {
     override suspend fun main() {
-        showDisclaimerIfNeeded()
+        showDisclaimer()
 
         val design = MainDesign(this)
 
@@ -90,9 +90,7 @@ class MainActivity : BaseActivity<MainDesign>() {
         }
     }
 
-    private fun showDisclaimerIfNeeded() {
-        if (uiStore.disclaimerAccepted) return
-
+    private fun showDisclaimer() {
         val view = LayoutInflater.from(this).inflate(DesignR.layout.dialog_disclaimer, null)
         val agreeButton = view.findViewById<android.widget.TextView>(DesignR.id.agree_button)
 
@@ -103,7 +101,6 @@ class MainActivity : BaseActivity<MainDesign>() {
 
         dialog.setCanceledOnTouchOutside(false)
         agreeButton.setOnClickListener {
-            uiStore.disclaimerAccepted = true
             dialog.dismiss()
         }
 

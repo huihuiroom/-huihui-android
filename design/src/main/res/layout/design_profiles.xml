@@ -12,7 +12,7 @@
     <androidx.coordinatorlayout.widget.CoordinatorLayout
         android:layout_width="match_parent"
         android:layout_height="match_parent"
-        android:background="#EFE9FF"
+        android:background="#E7DFFF"
         android:paddingStart="@{self.surface.insets.start}"
         android:paddingEnd="@{self.surface.insets.end}">
 
@@ -41,7 +41,7 @@
                     android:id="@+id/footer_update_button"
                     android:layout_width="match_parent"
                     android:layout_height="52dp"
-                    android:background="#6C5CE7"
+                    android:background="@drawable/bg_settings_group"
                     android:clickable="true"
                     android:focusable="true"
                     android:gravity="center"

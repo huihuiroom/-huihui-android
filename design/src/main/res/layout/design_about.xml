@@ -10,7 +10,7 @@
         android:background="#EFE9FF"
         android:orientation="vertical"
         android:paddingHorizontal="20dp"
-        android:paddingTop="64dp"
+        android:paddingTop="72dp"
         android:paddingBottom="20dp">
 
         <ScrollView
@@ -32,14 +32,14 @@
                     android:paddingTop="18dp">
 
                     <View
-                        android:layout_width="92dp"
-                        android:layout_height="92dp"
+                        android:layout_width="96dp"
+                        android:layout_height="96dp"
                         android:background="@drawable/ic_clash" />
 
                     <TextView
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
-                        android:layout_marginTop="22dp"
+                        android:layout_marginTop="20dp"
                         android:text="@string/application_name"
                         android:textColor="#2F2440"
                         android:textSize="26sp"
@@ -56,9 +56,8 @@
                     <TextView
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
-                        android:layout_marginTop="12dp"
+                        android:layout_marginTop="14dp"
                         android:gravity="center"
-                        android:lineSpacingExtra="4dp"
                         android:text="一款基于 Clash Meta 的安卓客户端"
                         android:textColor="#8A7DA3"
                         android:textSize="14sp" />
@@ -68,13 +67,13 @@
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
                     android:layout_marginTop="28dp"
-                    android:background="@drawable/bg_about_card"
+                    android:background="#FFFFFF"
                     android:orientation="vertical"
-                    android:paddingVertical="4dp">
+                    android:paddingVertical="6dp">
 
                     <LinearLayout
                         android:layout_width="match_parent"
-                        android:layout_height="60dp"
+                        android:layout_height="58dp"
                         android:gravity="center_vertical"
                         android:orientation="horizontal"
                         android:paddingHorizontal="18dp">
@@ -103,7 +102,7 @@
 
                     <LinearLayout
                         android:layout_width="match_parent"
-                        android:layout_height="60dp"
+                        android:layout_height="58dp"
                         android:gravity="center_vertical"
                         android:orientation="horizontal"
                         android:paddingHorizontal="18dp">
@@ -132,7 +131,7 @@
 
                     <LinearLayout
                         android:layout_width="match_parent"
-                        android:layout_height="60dp"
+                        android:layout_height="58dp"
                         android:gravity="center_vertical"
                         android:orientation="horizontal"
                         android:paddingHorizontal="18dp">
@@ -161,7 +160,7 @@
 
                     <LinearLayout
                         android:layout_width="match_parent"
-                        android:layout_height="60dp"
+                        android:layout_height="58dp"
                         android:gravity="center_vertical"
                         android:orientation="horizontal"
                         android:paddingHorizontal="18dp">
@@ -190,7 +189,7 @@
 
                     <LinearLayout
                         android:layout_width="match_parent"
-                        android:layout_height="60dp"
+                        android:layout_height="58dp"
                         android:gravity="center_vertical"
                         android:orientation="horizontal"
                         android:paddingHorizontal="18dp">
@@ -226,7 +225,7 @@
                     android:gravity="center"
                     android:orientation="vertical"
                     android:paddingHorizontal="16dp"
-                    android:paddingVertical="20dp">
+                    android:paddingVertical="18dp">
 
                     <TextView
                         android:layout_width="wrap_content"

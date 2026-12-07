@@ -23,16 +23,16 @@
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:orientation="vertical"
-                android:paddingHorizontal="16dp"
+                android:paddingHorizontal="20dp"
                 android:paddingTop="@{(float) self.surface.insets.top + @dimen/toolbar_height}"
-                android:paddingBottom="16dp">
+                android:paddingBottom="20dp">
 
                 <TextView
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:layout_marginStart="4dp"
                     android:layout_marginTop="10dp"
-                    android:layout_marginBottom="8dp"
+                    android:layout_marginBottom="10dp"
                     android:text="常规"
                     android:textColor="#5E5570"
                     android:textSize="13sp"
@@ -41,9 +41,9 @@
                 <LinearLayout
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
-                    android:background="#FFFFFF"
+                    android:background="@drawable/bg_settings_group"
                     android:orientation="vertical"
-                    android:paddingVertical="4dp">
+                    android:paddingVertical="6dp">
 
                     <com.github.kr328.clash.design.view.ActionLabel
                         android:layout_width="match_parent"
@@ -66,8 +66,8 @@
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:layout_marginStart="4dp"
-                    android:layout_marginTop="18dp"
-                    android:layout_marginBottom="8dp"
+                    android:layout_marginTop="20dp"
+                    android:layout_marginBottom="10dp"
                     android:text="高级"
                     android:textColor="#5E5570"
                     android:textSize="13sp"
@@ -76,9 +76,9 @@
                 <LinearLayout
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
-                    android:background="#FFFFFF"
+                    android:background="@drawable/bg_settings_group"
                     android:orientation="vertical"
-                    android:paddingVertical="4dp">
+                    android:paddingVertical="6dp">
 
                     <com.github.kr328.clash.design.view.ActionLabel
                         android:layout_width="match_parent"

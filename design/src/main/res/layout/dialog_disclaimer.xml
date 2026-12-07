@@ -1,47 +1,4 @@
 <?xml version="1.0" encoding="utf-8"?>
 <LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
     android:layout_width="match_parent"
-    android:layout_height="wrap_content"
-    android:background="#FFFFFF"
-    android:orientation="vertical"
-    android:paddingHorizontal="22dp"
-    android:paddingTop="24dp"
-    android:paddingBottom="18dp">
-
-    <TextView
-        android:layout_width="wrap_content"
-        android:layout_height="wrap_content"
-        android:text="免责声明"
-        android:textColor="#2F2440"
-        android:textSize="20sp"
-        android:textStyle="bold" />
-
-    <ScrollView
-        android:layout_width="match_parent"
-        android:layout_height="260dp"
-        android:layout_marginTop="16dp"
-        android:scrollbars="none">
-
-        <TextView
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:lineSpacingExtra="8dp"
-            android:text="1. 仅供学习参考，不得用作非法用途。\n2. 产生的一切法律效应与本人无关。\n3. 仅用作提供加速和安卓研究。\n4. 禁止以非学习目的使用附属工具进行违法行为。\n5. 最终解释权归本人所有。\n6. 后续产生的一系列法律责任与本人无关，请自行承担。"
-            android:textColor="#5E5570"
-            android:textSize="14sp" />
-    </ScrollView>
-
-    <TextView
-        android:id="@+id/agree_button"
-        android:layout_width="match_parent"
-        android:layout_height="48dp"
-        android:layout_marginTop="18dp"
-        android:background="#6C5CE7"
-        android:clickable="true"
-        android:focusable="true"
-        android:gravity="center"
-        android:text="我已知晓"
-        android:textColor="#FFFFFF"
-        android:textSize="16sp"
-        android:textStyle="bold" />
-</LinearLayout>
+    android:layout_height="wrap_content" />

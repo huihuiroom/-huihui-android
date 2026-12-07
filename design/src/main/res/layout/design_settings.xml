@@ -2,10 +2,7 @@
 <layout xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto">
     <data>
-        <variable
-            name="self"
-            type="com.github.kr328.clash.design.SettingsDesign" />
-
+        <variable name="self" type="com.github.kr328.clash.design.SettingsDesign" />
         <import type="com.github.kr328.clash.design.SettingsDesign.Request" />
     </data>
 
@@ -51,6 +48,7 @@
                     <com.github.kr328.clash.design.view.ActionLabel
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
+                        android:background="@android:color/transparent"
                         android:onClick="@{() -> self.request(Request.StartApp)}"
                         app:icon="@drawable/ic_baseline_settings"
                         app:text="@string/app" />
@@ -58,6 +56,7 @@
                     <com.github.kr328.clash.design.view.ActionLabel
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
+                        android:background="@android:color/transparent"
                         android:onClick="@{() -> self.request(Request.StartNetwork)}"
                         app:icon="@drawable/ic_baseline_dns"
                         app:text="@string/network" />
@@ -84,6 +83,7 @@
                     <com.github.kr328.clash.design.view.ActionLabel
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
+                        android:background="@android:color/transparent"
                         android:onClick="@{() -> self.request(Request.StartOverride)}"
                         app:icon="@drawable/ic_baseline_extension"
                         app:text="@string/override" />
@@ -91,6 +91,7 @@
                     <com.github.kr328.clash.design.view.ActionLabel
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
+                        android:background="@android:color/transparent"
                         android:onClick="@{() -> self.request(Request.StartMetaFeature)}"
                         app:icon="@drawable/ic_baseline_meta"
                         app:text="@string/meta_features" />

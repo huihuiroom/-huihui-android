@@ -64,19 +64,16 @@ class LargeActionLabel @JvmOverloads constructor(
         background = GradientDrawable().apply {
             shape = GradientDrawable.RECTANGLE
             setColor(Color.WHITE)
-            cornerRadius = 18f * density
-            setStroke(
-                (1f * density).toInt(),
-                Color.rgb(238, 231, 248)
-            )
+            cornerRadius = 20f * density
+            setStroke(0, Color.TRANSPARENT)
         }
 
         foreground = context.selectableItemBackground
-        binding.textView.setTextColor(Color.rgb(57, 43, 80))
+        binding.textView.setTextColor(Color.rgb(47, 36, 64))
         binding.textView.textSize = 15f
         binding.textView.setTypeface(null, android.graphics.Typeface.BOLD)
 
-        binding.subtextView.setTextColor(Color.rgb(138, 123, 165))
+        binding.subtextView.setTextColor(Color.rgb(138, 125, 163))
         binding.subtextView.textSize = 12f
 
         context.theme.obtainStyledAttributes(

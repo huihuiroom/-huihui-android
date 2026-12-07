@@ -23,8 +23,8 @@
         android:id="@+id/root_view"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:layout_marginVertical="8dp"
-        android:layout_marginHorizontal="16dp"
+        android:layout_marginVertical="7dp"
+        android:layout_marginHorizontal="20dp"
         android:background="@drawable/bg_b"
         android:foreground="?attr/selectableItemBackground"
         android:clickable="true"
@@ -57,6 +57,7 @@
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:text="@{profile.name}"
+                android:textColor="#2F2440"
                 android:textAppearance="@style/TextAppearance.MaterialComponents.Body1" />
 
             <TextView
@@ -64,6 +65,7 @@
                 android:layout_height="wrap_content"
                 android:layout_marginTop="@dimen/item_text_margin"
                 android:text="@{profile.pending ? @string/format_type_unsaved(I18nKt.toString(profile.type, context)) : I18nKt.toString(profile.type, context)}"
+                android:textColor="#8A7DA3"
                 android:textAppearance="@style/TextAppearance.MaterialComponents.Body2" />
             <LinearLayout
                 android:layout_width="match_parent"
@@ -73,6 +75,7 @@
 
                 <TextView
                     android:textSize="12sp"
+                    android:textColor="#8A7DA3"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:visibility="@{profile.download &lt;2 ? View.GONE : View.VISIBLE}"
@@ -81,6 +84,7 @@
 
                 <TextView
                     android:textSize="12sp"
+                    android:textColor="#8A7DA3"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:visibility="@{profile.download &lt;2 ? View.GONE : View.VISIBLE}"
@@ -89,6 +93,7 @@
             </LinearLayout>
             <TextView
                 android:textSize="12sp"
+                android:textColor="#8A7DA3"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:visibility="@{profile.expire==0 ? View.GONE : View.VISIBLE}"
@@ -112,6 +117,7 @@
             android:layout_marginEnd="@dimen/item_midden_margin"
             android:layout_toStartOf="@id/menu_view"
             android:text="@{IntervalKt.elapsedIntervalString(currentTime.value - profile.updatedAt, context)}"
+            android:textColor="#8A7DA3"
             android:textAppearance="@style/TextAppearance.MaterialComponents.Tooltip" />
 
         <View

@@ -1,9 +1,11 @@
 package com.github.kr328.clash
 
+import android.app.AlertDialog
 import android.content.Intent
 import android.content.pm.PackageManager
 import android.os.Build
 import android.os.Bundle
+import android.view.LayoutInflater
 import androidx.activity.result.contract.ActivityResultContracts
 import androidx.activity.result.contract.ActivityResultContracts.RequestPermission
 import androidx.core.content.ContextCompat
@@ -28,6 +30,8 @@ import com.github.kr328.clash.design.R as DesignR
 
 class MainActivity : BaseActivity<MainDesign>() {
     override suspend fun main() {
+        showDisclaimerIfNeeded()
+
         val design = MainDesign(this)
 
         setContentDesign(design)
@@ -84,6 +88,26 @@ class MainActivity : BaseActivity<MainDesign>() {
                 }
             }
         }
+    }
+
+    private fun showDisclaimerIfNeeded() {
+        if (uiStore.disclaimerAccepted) return
+
+        val view = LayoutInflater.from(this).inflate(DesignR.layout.dialog_disclaimer, null)
+        val agreeButton = view.findViewById<android.widget.TextView>(DesignR.id.agree_button)
+
+        val dialog = AlertDialog.Builder(this)
+            .setView(view)
+            .setCancelable(false)
+            .create()
+
+        dialog.setCanceledOnTouchOutside(false)
+        agreeButton.setOnClickListener {
+            uiStore.disclaimerAccepted = true
+            dialog.dismiss()
+        }
+
+        dialog.show()
     }
 
     private suspend fun MainDesign.fetch() {

@@ -130,7 +130,9 @@ class MainActivity : BaseActivity<MainDesign>() {
             setForwarded(queryTrafficTotal())
 
             val trafficNow = queryTrafficNow()
-            design?.setTrafficNow(trafficNow ushr 32, trafficNow and 0xFFFFFFFF)
+            val upload = (trafficNow ushr 32) and 0xFFFFFFFF
+            val download = trafficNow and 0xFFFFFFFF
+            design?.setTrafficNow(upload, download)
         }
     }
 

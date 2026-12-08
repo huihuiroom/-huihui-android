@@ -98,7 +98,7 @@
 <string name="invalid_url">Invalid URL</string>
 <string name="loading">Loading</string>
 
-<string name="format_fetching_configuration">Fetching configuration from profile</string>
+<string name="format_fetching_configuration">Fetching configuration</string>
 <string name="format_fetching_provider">Fetching provider</string>
 <string name="initializing">Initializing</string>
 <string name="verifying">Verifying</string>

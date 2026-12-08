@@ -31,6 +31,7 @@
                     android:id="@+id/title_view"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
+                    android:textColor="#8A7DA3"
                     android:textAppearance="@style/TextAppearance.MaterialComponents.Caption" />
 
                 <TextView
@@ -41,12 +42,13 @@
                     android:layout_marginEnd="@dimen/item_tailing_component_size"
                     android:ellipsize="start"
                     android:singleLine="true"
+                    android:textColor="#2F2440"
                     android:textAppearance="@style/TextAppearance.MaterialComponents.Body1" />
 
                 <View
                     android:layout_width="match_parent"
                     android:layout_height="@dimen/divider_size"
-                    android:background="?attr/colorControlNormal" />
+                    android:background="#EEE9F7" />
             </LinearLayout>
 
             <ImageView

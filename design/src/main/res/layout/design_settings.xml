@@ -9,7 +9,7 @@
     <androidx.coordinatorlayout.widget.CoordinatorLayout
         android:layout_width="match_parent"
         android:layout_height="match_parent"
-        android:background="#EFE9FF"
+        android:background="#E7DFFF"
         android:paddingStart="@{self.surface.insets.start}"
         android:paddingEnd="@{self.surface.insets.end}">
 
@@ -31,7 +31,7 @@
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:layout_marginStart="4dp"
-                    android:layout_marginTop="10dp"
+                    android:layout_marginTop="8dp"
                     android:layout_marginBottom="10dp"
                     android:text="常规"
                     android:textColor="#5E5570"
@@ -43,7 +43,7 @@
                     android:layout_height="wrap_content"
                     android:background="@drawable/bg_settings_group"
                     android:orientation="vertical"
-                    android:paddingVertical="6dp">
+                    android:paddingVertical="4dp">
 
                     <com.github.kr328.clash.design.view.ActionLabel
                         android:layout_width="match_parent"
@@ -66,7 +66,7 @@
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:layout_marginStart="4dp"
-                    android:layout_marginTop="20dp"
+                    android:layout_marginTop="22dp"
                     android:layout_marginBottom="10dp"
                     android:text="高级"
                     android:textColor="#5E5570"
@@ -78,7 +78,7 @@
                     android:layout_height="wrap_content"
                     android:background="@drawable/bg_settings_group"
                     android:orientation="vertical"
-                    android:paddingVertical="6dp">
+                    android:paddingVertical="4dp">
 
                     <com.github.kr328.clash.design.view.ActionLabel
                         android:layout_width="match_parent"

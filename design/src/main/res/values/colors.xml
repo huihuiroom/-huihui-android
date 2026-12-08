@@ -14,4 +14,6 @@
     <color name="color_card_stroke">#EEE9F7</color>
     <color name="color_title_text">#2F2440</color>
     <color name="color_subtitle_text">#8A7DA3</color>
+    <color name="color_icon_tint">#6C5CE7</color>
+    <color name="color_icon_background">#F1ECFC</color>
 </resources>

@@ -46,13 +46,13 @@
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
                         android:gravity="center_vertical"
-                        android:minHeight="72dp"
+                        android:minHeight="68dp"
                         android:orientation="horizontal"
-                        android:paddingTop="10dp">
+                        android:paddingTop="8dp">
 
                         <View
-                            android:layout_width="50dp"
-                            android:layout_height="50dp"
+                            android:layout_width="46dp"
+                            android:layout_height="46dp"
                             android:background="@drawable/ic_clash" />
 
                         <LinearLayout
@@ -66,13 +66,13 @@
                                 android:layout_height="wrap_content"
                                 android:text="@string/application_name"
                                 android:textColor="#2F2440"
-                                android:textSize="24sp"
+                                android:textSize="23sp"
                                 android:textStyle="bold" />
 
                             <TextView
                                 android:layout_width="wrap_content"
                                 android:layout_height="wrap_content"
-                                android:layout_marginTop="5dp"
+                                android:layout_marginTop="4dp"
                                 android:text="喵～让每一次连接都轻松一点"
                                 android:textColor="#8A7DA3"
                                 android:textSize="12sp" />
@@ -90,7 +90,7 @@
                         android:onClick="@{() -> self.request(Request.ToggleStatus)}"
                         android:orientation="horizontal"
                         android:paddingHorizontal="22dp"
-                        android:paddingVertical="24dp">
+                        android:paddingVertical="22dp">
 
                         <LinearLayout
                             android:layout_width="0dp"
@@ -130,7 +130,7 @@
                             <LinearLayout
                                 android:layout_width="match_parent"
                                 android:layout_height="wrap_content"
-                                android:layout_marginTop="20dp"
+                                android:layout_marginTop="18dp"
                                 android:orientation="horizontal">
 
                                 <LinearLayout
@@ -180,8 +180,8 @@
                         </LinearLayout>
 
                         <View
-                            android:layout_width="72dp"
-                            android:layout_height="72dp"
+                            android:layout_width="68dp"
+                            android:layout_height="68dp"
                             android:layout_marginStart="14dp"
                             android:background="@drawable/ic_clash" />
                     </LinearLayout>
@@ -192,7 +192,7 @@
                         android:layout_marginTop="16dp"
                         android:background="#FFFFFF"
                         android:orientation="vertical"
-                        android:paddingVertical="6dp">
+                        android:paddingVertical="4dp">
 
                         <com.github.kr328.clash.design.view.LargeActionCard
                             android:layout_width="match_parent"
@@ -245,7 +245,7 @@
 
             <LinearLayout
                 android:layout_width="match_parent"
-                android:layout_height="70dp"
+                android:layout_height="68dp"
                 android:background="#FFFFFF"
                 android:elevation="10dp"
                 android:gravity="center_vertical"
@@ -262,8 +262,8 @@
                     android:orientation="vertical">
 
                     <View
-                        android:layout_width="24dp"
-                        android:layout_height="24dp"
+                        android:layout_width="23dp"
+                        android:layout_height="23dp"
                         android:background="@drawable/ic_outline_home" />
 
                     <TextView
@@ -286,8 +286,8 @@
                     android:orientation="vertical">
 
                     <View
-                        android:layout_width="24dp"
-                        android:layout_height="24dp"
+                        android:layout_width="23dp"
+                        android:layout_height="23dp"
                         android:background="@drawable/ic_baseline_view_list" />
 
                     <TextView
@@ -310,8 +310,8 @@
                     android:orientation="vertical">
 
                     <View
-                        android:layout_width="24dp"
-                        android:layout_height="24dp"
+                        android:layout_width="23dp"
+                        android:layout_height="23dp"
                         android:background="@drawable/ic_baseline_assignment" />
 
                     <TextView
@@ -334,8 +334,8 @@
                     android:orientation="vertical">
 
                     <View
-                        android:layout_width="24dp"
-                        android:layout_height="24dp"
+                        android:layout_width="23dp"
+                        android:layout_height="23dp"
                         android:background="@drawable/ic_baseline_settings" />
 
                     <TextView

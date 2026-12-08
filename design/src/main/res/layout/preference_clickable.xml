@@ -15,11 +15,18 @@
         android:paddingVertical="@dimen/item_padding_vertical"
         android:paddingEnd="@dimen/item_tailing_margin">
 
-        <View
-            android:id="@+id/icon_view"
-            android:layout_width="@dimen/item_header_component_size"
-            android:layout_height="@dimen/item_header_component_size"
-            android:layout_marginHorizontal="@dimen/item_header_margin" />
+        <FrameLayout
+            android:layout_width="36dp"
+            android:layout_height="36dp"
+            android:background="@drawable/bg_icon_rounded"
+            android:layout_marginHorizontal="@dimen/item_header_margin">
+
+            <View
+                android:id="@+id/icon_view"
+                android:layout_width="20dp"
+                android:layout_height="20dp"
+                android:layout_gravity="center" />
+        </FrameLayout>
 
         <LinearLayout
             android:layout_width="match_parent"

@@ -10,6 +10,8 @@
 
 #include "version.h" // 添加当前编译core版本号变量
 
+static JavaVM *g_java_vm = NULL;
+
 JNIEXPORT void JNICALL
 Java_com_github_kr328_clash_core_bridge_Bridge_nativeInit(JNIEnv *env, jobject thiz,
                                                           jstring home,
@@ -345,7 +347,7 @@ Java_com_github_kr328_clash_core_bridge_Bridge_nativeUpdateProvider(JNIEnv *env,
 }
 
 JNIEXPORT jstring JNICALL
-Java_com_github_kr328_clash_core_bridge_Bridge_nativeReadOverride(JNIEnv *env, jobject thiz,
+Java_com_github_kr328_clash_core_bridge_nativeReadOverride(JNIEnv *env, jobject thiz,
                                                                   jint slot) {
     TRACE_METHOD();
 
@@ -534,14 +536,26 @@ static int open_content_impl(const char *url, char *error, int error_length) {
 }
 
 static void release_jni_object_impl(void *obj) {
-    TRACE_METHOD();
+    if (g_java_vm == NULL || obj == NULL)
+        return;
 
-    del_global((jobject) obj);
+    JNIEnv *env = NULL;
+    jint status = (*g_java_vm)->GetEnv(g_java_vm, (void **) &env, JNI_VERSION_1_6);
+
+    if (status != JNI_OK) {
+        (*g_java_vm)->AttachCurrentThread(g_java_vm, (void **) &env, NULL);
+    }
+
+    if (env != NULL) {
+        (*env)->DeleteGlobalRef(env, (jobject) obj);
+    }
 }
 
 JNIEXPORT jint JNICALL
 JNI_OnLoad(JavaVM *vm, void *reserved) {
     TRACE_METHOD();
+
+    g_java_vm = vm;
 
     JNIEnv *env = NULL;
 

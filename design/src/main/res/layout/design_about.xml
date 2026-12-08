@@ -69,19 +69,26 @@
                     android:layout_marginTop="26dp"
                     android:background="@drawable/bg_settings_group"
                     android:orientation="vertical"
-                    android:paddingVertical="4dp">
+                    android:paddingVertical="6dp">
 
                     <LinearLayout
                         android:layout_width="match_parent"
-                        android:layout_height="58dp"
+                        android:layout_height="60dp"
                         android:gravity="center_vertical"
                         android:orientation="horizontal"
                         android:paddingHorizontal="18dp">
 
-                        <View
-                            android:layout_width="24dp"
-                            android:layout_height="24dp"
-                            android:background="@drawable/ic_baseline_info" />
+                        <FrameLayout
+                            android:layout_width="36dp"
+                            android:layout_height="36dp"
+                            android:background="@drawable/bg_icon_rounded">
+
+                            <View
+                                android:layout_width="20dp"
+                                android:layout_height="20dp"
+                                android:layout_gravity="center"
+                                android:background="@drawable/ic_baseline_info" />
+                        </FrameLayout>
 
                         <TextView
                             android:layout_width="0dp"
@@ -102,15 +109,22 @@
 
                     <LinearLayout
                         android:layout_width="match_parent"
-                        android:layout_height="58dp"
+                        android:layout_height="60dp"
                         android:gravity="center_vertical"
                         android:orientation="horizontal"
                         android:paddingHorizontal="18dp">
 
-                        <View
-                            android:layout_width="24dp"
-                            android:layout_height="24dp"
-                            android:background="@drawable/ic_baseline_work" />
+                        <FrameLayout
+                            android:layout_width="36dp"
+                            android:layout_height="36dp"
+                            android:background="@drawable/bg_icon_rounded">
+
+                            <View
+                                android:layout_width="20dp"
+                                android:layout_height="20dp"
+                                android:layout_gravity="center"
+                                android:background="@drawable/ic_baseline_work" />
+                        </FrameLayout>
 
                         <TextView
                             android:layout_width="0dp"
@@ -131,15 +145,22 @@
 
                     <LinearLayout
                         android:layout_width="match_parent"
-                        android:layout_height="58dp"
+                        android:layout_height="60dp"
                         android:gravity="center_vertical"
                         android:orientation="horizontal"
                         android:paddingHorizontal="18dp">
 
-                        <View
-                            android:layout_width="24dp"
-                            android:layout_height="24dp"
-                            android:background="@drawable/ic_outline_article" />
+                        <FrameLayout
+                            android:layout_width="36dp"
+                            android:layout_height="36dp"
+                            android:background="@drawable/bg_icon_rounded">
+
+                            <View
+                                android:layout_width="20dp"
+                                android:layout_height="20dp"
+                                android:layout_gravity="center"
+                                android:background="@drawable/ic_outline_article" />
+                        </FrameLayout>
 
                         <TextView
                             android:layout_width="0dp"
@@ -160,15 +181,22 @@
 
                     <LinearLayout
                         android:layout_width="match_parent"
-                        android:layout_height="58dp"
+                        android:layout_height="60dp"
                         android:gravity="center_vertical"
                         android:orientation="horizontal"
                         android:paddingHorizontal="18dp">
 
-                        <View
-                            android:layout_width="24dp"
-                            android:layout_height="24dp"
-                            android:background="@drawable/ic_baseline_help_center" />
+                        <FrameLayout
+                            android:layout_width="36dp"
+                            android:layout_height="36dp"
+                            android:background="@drawable/bg_icon_rounded">
+
+                            <View
+                                android:layout_width="20dp"
+                                android:layout_height="20dp"
+                                android:layout_gravity="center"
+                                android:background="@drawable/ic_baseline_help_center" />
+                        </FrameLayout>
 
                         <TextView
                             android:layout_width="0dp"
@@ -189,15 +217,22 @@
 
                     <LinearLayout
                         android:layout_width="match_parent"
-                        android:layout_height="58dp"
+                        android:layout_height="60dp"
                         android:gravity="center_vertical"
                         android:orientation="horizontal"
                         android:paddingHorizontal="18dp">
 
-                        <View
-                            android:layout_width="24dp"
-                            android:layout_height="24dp"
-                            android:background="@drawable/ic_outline_info" />
+                        <FrameLayout
+                            android:layout_width="36dp"
+                            android:layout_height="36dp"
+                            android:background="@drawable/bg_icon_rounded">
+
+                            <View
+                                android:layout_width="20dp"
+                                android:layout_height="20dp"
+                                android:layout_gravity="center"
+                                android:background="@drawable/ic_outline_info" />
+                        </FrameLayout>
 
                         <TextView
                             android:layout_width="0dp"

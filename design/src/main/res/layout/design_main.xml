@@ -40,7 +40,7 @@
                     android:orientation="vertical"
                     android:paddingHorizontal="18dp"
                     android:paddingTop="@{self.surface.insets.top}"
-                    android:paddingBottom="12dp">
+                    android:paddingBottom="14dp">
 
                     <LinearLayout
                         android:layout_width="match_parent"
@@ -218,10 +218,10 @@
                     <LinearLayout
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
-                        android:layout_marginTop="14dp"
+                        android:layout_marginTop="12dp"
                         android:background="@drawable/bg_settings_group"
                         android:orientation="vertical"
-                        android:paddingVertical="4dp">
+                        android:paddingVertical="2dp">
 
                         <com.github.kr328.clash.design.view.LargeActionCard
                             android:layout_width="match_parent"
@@ -293,6 +293,23 @@
                             android:onClick="@{() -> self.request(Request.OpenAbout)}"
                             app:icon="@drawable/ic_baseline_info"
                             app:text="@string/about" />
+                    </LinearLayout>
+
+                    <LinearLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="22dp"
+                        android:orientation="vertical"
+                        android:paddingHorizontal="8dp">
+
+                        <TextView
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:gravity="center"
+                            android:lineSpacingExtra="4dp"
+                            android:text="@string/home_disclaimer"
+                            android:textColor="#8A7DA3"
+                            android:textSize="11sp" />
                     </LinearLayout>
                 </LinearLayout>
             </ScrollView>

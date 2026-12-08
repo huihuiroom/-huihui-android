@@ -7,7 +7,7 @@
     <LinearLayout
         android:layout_width="match_parent"
         android:layout_height="match_parent"
-        android:background="#EFE9FF"
+        android:background="#E7DFFF"
         android:orientation="vertical"
         android:paddingHorizontal="20dp"
         android:paddingTop="72dp"
@@ -29,17 +29,17 @@
                     android:layout_height="wrap_content"
                     android:gravity="center"
                     android:orientation="vertical"
-                    android:paddingTop="18dp">
+                    android:paddingTop="14dp">
 
                     <View
-                        android:layout_width="96dp"
-                        android:layout_height="96dp"
+                        android:layout_width="92dp"
+                        android:layout_height="92dp"
                         android:background="@drawable/ic_clash" />
 
                     <TextView
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
-                        android:layout_marginTop="20dp"
+                        android:layout_marginTop="18dp"
                         android:text="@string/application_name"
                         android:textColor="#2F2440"
                         android:textSize="26sp"
@@ -56,7 +56,7 @@
                     <TextView
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
-                        android:layout_marginTop="14dp"
+                        android:layout_marginTop="12dp"
                         android:gravity="center"
                         android:text="一款基于 Clash Meta 的安卓客户端"
                         android:textColor="#8A7DA3"
@@ -66,14 +66,14 @@
                 <LinearLayout
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
-                    android:layout_marginTop="28dp"
+                    android:layout_marginTop="26dp"
                     android:background="@drawable/bg_settings_group"
                     android:orientation="vertical"
-                    android:paddingVertical="6dp">
+                    android:paddingVertical="4dp">
 
                     <LinearLayout
                         android:layout_width="match_parent"
-                        android:layout_height="60dp"
+                        android:layout_height="58dp"
                         android:gravity="center_vertical"
                         android:orientation="horizontal"
                         android:paddingHorizontal="18dp">
@@ -102,7 +102,7 @@
 
                     <LinearLayout
                         android:layout_width="match_parent"
-                        android:layout_height="60dp"
+                        android:layout_height="58dp"
                         android:gravity="center_vertical"
                         android:orientation="horizontal"
                         android:paddingHorizontal="18dp">
@@ -131,7 +131,7 @@
 
                     <LinearLayout
                         android:layout_width="match_parent"
-                        android:layout_height="60dp"
+                        android:layout_height="58dp"
                         android:gravity="center_vertical"
                         android:orientation="horizontal"
                         android:paddingHorizontal="18dp">
@@ -160,7 +160,7 @@
 
                     <LinearLayout
                         android:layout_width="match_parent"
-                        android:layout_height="60dp"
+                        android:layout_height="58dp"
                         android:gravity="center_vertical"
                         android:orientation="horizontal"
                         android:paddingHorizontal="18dp">
@@ -189,7 +189,7 @@
 
                     <LinearLayout
                         android:layout_width="match_parent"
-                        android:layout_height="60dp"
+                        android:layout_height="58dp"
                         android:gravity="center_vertical"
                         android:orientation="horizontal"
                         android:paddingHorizontal="18dp">

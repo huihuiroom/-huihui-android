@@ -366,7 +366,8 @@ Java_com_github_kr328_clash_core_bridge_Bridge_nativeWriteOverride(JNIEnv *env, 
 }
 
 JNIEXPORT void JNICALL
-Java_com_github_kr328_clash_core_bridge_Bridge_nativeClearOverride(JNIEnv *env, jobject thiz) {
+Java_com_github_kr328_clash_core_bridge_Bridge_nativeClearOverride(JNIEnv *env, jobject thiz,
+                                                                   jint slot) {
     TRACE_METHOD();
 
     clearOverride(slot);
@@ -532,7 +533,7 @@ static int open_content_impl(const char *url, char *error, int error_length) {
     return fd;
 }
 
-static void release_jni_object_impl(void *obj) {
+static void release_jni_object_impl(JNIEnv *env, void *obj) {
     TRACE_METHOD();
 
     del_global((jobject) obj);

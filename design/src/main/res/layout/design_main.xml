@@ -306,7 +306,7 @@
                                     android:layout_width="match_parent"
                                     android:layout_height="wrap_content"
                                     android:layout_marginTop="4dp"
-                                    android:text="@string/format_logs_summary"
+                                    android:text="连接记录"
                                     android:textColor="#8A7DA3"
                                     android:textSize="12sp" />
                             </LinearLayout>
@@ -355,7 +355,7 @@
                                     android:layout_width="match_parent"
                                     android:layout_height="wrap_content"
                                     android:layout_marginTop="4dp"
-                                    android:text="@string/format_help_summary"
+                                    android:text="使用说明"
                                     android:textColor="#8A7DA3"
                                     android:textSize="12sp" />
                             </LinearLayout>
@@ -398,7 +398,7 @@
                                     android:layout_width="match_parent"
                                     android:layout_height="wrap_content"
                                     android:layout_marginTop="4dp"
-                                    android:text="@string/format_about_summary"
+                                    android:text="版本信息"
                                     android:textColor="#8A7DA3"
                                     android:textSize="12sp" />
                             </LinearLayout>

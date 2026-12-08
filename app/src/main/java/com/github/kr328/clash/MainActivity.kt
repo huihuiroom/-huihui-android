@@ -128,6 +128,9 @@ class MainActivity : BaseActivity<MainDesign>() {
     private suspend fun MainDesign.fetchTraffic() {
         withClash {
             setForwarded(queryTrafficTotal())
+
+            val trafficNow = queryTrafficNow()
+            design?.setTrafficNow(trafficNow ushr 32, trafficNow and 0xFFFFFFFF)
         }
     }
 

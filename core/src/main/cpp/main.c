@@ -10,7 +10,6 @@
 
 #include "version.h" // 添加当前编译core版本号变量
 
-
 JNIEXPORT void JNICALL
 Java_com_github_kr328_clash_core_bridge_Bridge_nativeInit(JNIEnv *env, jobject thiz,
                                                           jstring home,
@@ -64,7 +63,10 @@ Java_com_github_kr328_clash_core_bridge_Bridge_nativeQueryTrafficNow(JNIEnv *env
 
     queryNow(&upload, &download);
 
-    return (jlong) (down_scale_traffic(upload) << 32u | down_scale_traffic(download));
+    uint64_t packed = ((uint64_t) down_scale_traffic(upload) << 32u) |
+                      down_scale_traffic(download);
+
+    return (jlong) packed;
 }
 
 JNIEXPORT jlong JNICALL
@@ -75,7 +77,10 @@ Java_com_github_kr328_clash_core_bridge_Bridge_nativeQueryTrafficTotal(JNIEnv *e
 
     queryTotal(&upload, &download);
 
-    return (jlong) (down_scale_traffic(upload) << 32u | down_scale_traffic(download));
+    uint64_t packed = ((uint64_t) down_scale_traffic(upload) << 32u) |
+                      down_scale_traffic(download);
+
+    return (jlong) packed;
 }
 
 JNIEXPORT void JNICALL
@@ -301,9 +306,6 @@ Java_com_github_kr328_clash_core_bridge_Bridge_nativeToPublicKeys(JNIEnv *env, j
     scoped_string _secret_keys = get_string(secret_keys);
     scoped_string response = toPublicKeys(_secret_keys);
 
-    if (response == NULL)
-        return NULL;
-
     return new_string(response);
 }
 
@@ -332,8 +334,7 @@ Java_com_github_kr328_clash_core_bridge_Bridge_nativeQueryProviders(JNIEnv *env,
 JNIEXPORT void JNICALL
 Java_com_github_kr328_clash_core_bridge_Bridge_nativeUpdateProvider(JNIEnv *env, jobject thiz,
                                                                     jobject completable,
-                                                                    jstring type,
-                                                                    jstring name) {
+                                                                    jstring type, jstring name) {
     TRACE_METHOD();
 
     jobject _completable = new_global(completable);
@@ -365,8 +366,7 @@ Java_com_github_kr328_clash_core_bridge_Bridge_nativeWriteOverride(JNIEnv *env, 
 }
 
 JNIEXPORT void JNICALL
-Java_com_github_kr328_clash_core_bridge_Bridge_nativeClearOverride(JNIEnv *env, jobject thiz,
-                                                                   jint slot) {
+Java_com_github_kr328_clash_core_bridge_Bridge_nativeClearOverride(JNIEnv *env, jobject thiz) {
     TRACE_METHOD();
 
     clearOverride(slot);
@@ -383,7 +383,7 @@ Java_com_github_kr328_clash_core_bridge_Bridge_nativeQueryConfiguration(JNIEnv *
 
 JNIEXPORT void JNICALL
 Java_com_github_kr328_clash_core_bridge_Bridge_nativeSubscribeLogcat(JNIEnv *env, jobject thiz,
-                                                                     jobject callback) {
+                                                                       jobject callback) {
     TRACE_METHOD();
 
     jobject _callback = new_global(callback);
@@ -535,8 +535,6 @@ static int open_content_impl(const char *url, char *error, int error_length) {
 static void release_jni_object_impl(void *obj) {
     TRACE_METHOD();
 
-    ATTACH_JNI();
-
     del_global((jobject) obj);
 }
 
@@ -570,7 +568,8 @@ JNI_OnLoad(JavaVM *vm, void *reserved) {
                                           "(Ljava/lang/String;)V");
     m_fetch_callback_complete = find_method(c_fetch_callback, "complete",
                                             "(Ljava/lang/String;)V");
-    m_completable_complete_exceptionally = find_method(c_completable, "completeExceptionally",
+    m_completable_complete_exceptionally = find_method(c_completable,
+                                                       "completeExceptionally",
                                                        "(Ljava/lang/Throwable;)Z");
     m_logcat_interface_received = find_method(c_logcat_interface, "received",
                                               "(Ljava/lang/String;)V");
@@ -582,7 +581,8 @@ JNI_OnLoad(JavaVM *vm, void *reserved) {
                                        "(Ljava/lang/String;)I");
 
     o_unit = (*env)->GetStaticObjectField(env, c_unit,
-                                          (*env)->GetStaticFieldID(env, c_unit, "INSTANCE",
+                                          (*env)->GetStaticFieldID(env, c_unit,
+                                                                   "INSTANCE",
                                                                    "Lkotlin/Unit;"));
 
     c_clash_exception = (jclass) new_global(_c_clash_exception);

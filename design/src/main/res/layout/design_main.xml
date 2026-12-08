@@ -104,15 +104,22 @@
                                 android:gravity="center_vertical"
                                 android:orientation="horizontal">
 
-                                <View
-                                    android:layout_width="22dp"
-                                    android:layout_height="22dp"
-                                    android:background="@{clashRunning ? @drawable/ic_outline_check_circle : @drawable/ic_outline_not_interested}" />
+                                <FrameLayout
+                                    android:layout_width="38dp"
+                                    android:layout_height="38dp"
+                                    android:background="@drawable/bg_icon_rounded">
+
+                                    <View
+                                        android:layout_width="22dp"
+                                        android:layout_height="22dp"
+                                        android:layout_gravity="center"
+                                        android:background="@{clashRunning ? @drawable/ic_outline_check_circle : @drawable/ic_outline_not_interested}" />
+                                </FrameLayout>
 
                                 <TextView
                                     android:layout_width="wrap_content"
                                     android:layout_height="wrap_content"
-                                    android:layout_marginStart="10dp"
+                                    android:layout_marginStart="12dp"
                                     android:text="@{clashRunning ? @string/running : @string/stopped}"
                                     android:textColor="#2F2440"
                                     android:textSize="18sp"
@@ -127,10 +134,16 @@
                                 android:textColor="#8A7DA3"
                                 android:textSize="12sp" />
 
+                            <View
+                                android:layout_width="match_parent"
+                                android:layout_height="1dp"
+                                android:layout_marginTop="18dp"
+                                android:background="#EEE9F7" />
+
                             <LinearLayout
                                 android:layout_width="match_parent"
                                 android:layout_height="wrap_content"
-                                android:layout_marginTop="18dp"
+                                android:layout_marginTop="14dp"
                                 android:orientation="horizontal">
 
                                 <LinearLayout
@@ -142,8 +155,8 @@
                                     <TextView
                                         android:layout_width="wrap_content"
                                         android:layout_height="wrap_content"
-                                        android:text="↑"
-                                        android:textColor="#6C5CE7"
+                                        android:text="上行"
+                                        android:textColor="#8A7DA3"
                                         android:textSize="12sp" />
 
                                     <TextView
@@ -151,21 +164,28 @@
                                         android:layout_height="wrap_content"
                                         android:layout_marginTop="4dp"
                                         android:text="@{uploadText}"
-                                        android:textColor="#5E5570"
-                                        android:textSize="13sp" />
+                                        android:textColor="#2F2440"
+                                        android:textSize="16sp"
+                                        android:textStyle="bold" />
                                 </LinearLayout>
+
+                                <View
+                                    android:layout_width="1dp"
+                                    android:layout_height="match_parent"
+                                    android:background="#EEE9F7" />
 
                                 <LinearLayout
                                     android:layout_width="0dp"
                                     android:layout_height="wrap_content"
                                     android:layout_weight="1"
+                                    android:paddingStart="20dp"
                                     android:orientation="vertical">
 
                                     <TextView
                                         android:layout_width="wrap_content"
                                         android:layout_height="wrap_content"
-                                        android:text="↓"
-                                        android:textColor="#6C5CE7"
+                                        android:text="下行"
+                                        android:textColor="#8A7DA3"
                                         android:textSize="12sp" />
 
                                     <TextView
@@ -173,17 +193,25 @@
                                         android:layout_height="wrap_content"
                                         android:layout_marginTop="4dp"
                                         android:text="@{downloadText}"
-                                        android:textColor="#5E5570"
-                                        android:textSize="13sp" />
+                                        android:textColor="#2F2440"
+                                        android:textSize="16sp"
+                                        android:textStyle="bold" />
                                 </LinearLayout>
                             </LinearLayout>
                         </LinearLayout>
 
-                        <View
-                            android:layout_width="68dp"
-                            android:layout_height="68dp"
-                            android:layout_marginStart="14dp"
-                            android:background="@drawable/ic_clash" />
+                        <FrameLayout
+                            android:layout_width="72dp"
+                            android:layout_height="72dp"
+                            android:layout_marginStart="16dp"
+                            android:background="@drawable/bg_icon_rounded">
+
+                            <View
+                                android:layout_width="48dp"
+                                android:layout_height="48dp"
+                                android:layout_gravity="center"
+                                android:background="@drawable/ic_clash" />
+                        </FrameLayout>
                     </LinearLayout>
 
                     <LinearLayout
@@ -203,6 +231,12 @@
                             app:subtext="@{mode}"
                             app:text="@string/proxy" />
 
+                        <View
+                            android:layout_width="match_parent"
+                            android:layout_height="1dp"
+                            android:layout_marginStart="74dp"
+                            android:background="#EEE9F7" />
+
                         <com.github.kr328.clash.design.view.LargeActionCard
                             android:layout_width="match_parent"
                             android:layout_height="wrap_content"
@@ -210,6 +244,13 @@
                             app:icon="@drawable/ic_baseline_view_list"
                             app:subtext="@{profileName != null ? @string/format_profile_activated(profileName) : @string/not_selected}"
                             app:text="@string/profile" />
+
+                        <View
+                            android:layout_width="match_parent"
+                            android:layout_height="1dp"
+                            android:layout_marginStart="74dp"
+                            android:background="#EEE9F7"
+                            android:visibility="@{clashRunning &amp;&amp; hasProviders ? View.VISIBLE : View.GONE}" />
 
                         <com.github.kr328.clash.design.view.LargeActionLabel
                             android:layout_width="match_parent"
@@ -219,12 +260,24 @@
                             app:icon="@drawable/ic_baseline_swap_vertical_circle"
                             app:text="@string/providers" />
 
+                        <View
+                            android:layout_width="match_parent"
+                            android:layout_height="1dp"
+                            android:layout_marginStart="74dp"
+                            android:background="#EEE9F7" />
+
                         <com.github.kr328.clash.design.view.LargeActionLabel
                             android:layout_width="match_parent"
                             android:layout_height="wrap_content"
                             android:onClick="@{() -> self.request(Request.OpenLogs)}"
                             app:icon="@drawable/ic_baseline_assignment"
                             app:text="@string/logs" />
+
+                        <View
+                            android:layout_width="match_parent"
+                            android:layout_height="1dp"
+                            android:layout_marginStart="74dp"
+                            android:background="#EEE9F7" />
 
                         <com.github.kr328.clash.design.view.LargeActionLabel
                             android:layout_width="match_parent"

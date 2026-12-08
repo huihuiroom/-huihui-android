@@ -12,14 +12,21 @@
         android:minHeight="@dimen/item_min_height"
         android:paddingEnd="@dimen/item_tailing_margin">
 
-        <View
-            android:id="@+id/icon_view"
-            android:layout_width="@dimen/item_header_component_size"
-            android:layout_height="@dimen/item_header_component_size"
+        <FrameLayout
+            android:layout_width="36dp"
+            android:layout_height="36dp"
+            android:background="@drawable/bg_icon_rounded"
             android:layout_centerVertical="true"
-            android:layout_marginHorizontal="@dimen/item_header_margin"
-            android:clickable="false"
-            android:focusable="false" />
+            android:layout_marginHorizontal="@dimen/item_header_margin">
+
+            <View
+                android:id="@+id/icon_view"
+                android:layout_width="20dp"
+                android:layout_height="20dp"
+                android:layout_gravity="center"
+                android:clickable="false"
+                android:focusable="false" />
+        </FrameLayout>
 
         <LinearLayout
             android:layout_width="wrap_content"

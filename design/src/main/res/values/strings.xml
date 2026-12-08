@@ -8,6 +8,9 @@
 <string name="running">Running</string>
 <string name="format_traffic_forwarded">%s Forwarded</string>
 <string name="home_disclaimer">免责声明：本应用仅供网络技术研究与学习使用，请遵守相关法律法规，产生的一切法律责任由使用者自行承担。</string>
+<string name="format_logs_summary">连接记录</string>
+<string name="format_help_summary">使用说明</string>
+<string name="format_about_summary">版本信息</string>
 
 <string name="proxy">Proxy</string>
 <string name="direct_mode">Direct Mode</string>

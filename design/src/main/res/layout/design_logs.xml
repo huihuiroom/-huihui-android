@@ -11,6 +11,7 @@
     <androidx.coordinatorlayout.widget.CoordinatorLayout
         android:layout_width="match_parent"
         android:layout_height="match_parent"
+        android:background="#E7DFFF"
         android:paddingStart="@{self.surface.insets.start}"
         android:paddingEnd="@{self.surface.insets.end}">
 
@@ -56,27 +57,31 @@
                 </RelativeLayout>
             </com.github.kr328.clash.design.view.ActivityBarLayout>
 
-            <com.github.kr328.clash.design.view.ActionLabel
+            <LinearLayout
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:onClick="@{() -> self.requests.offer(Request.StartLogcat.INSTANCE)}"
-                app:icon="@drawable/ic_baseline_adb"
-                app:subtext="@string/tap_to_start"
-                app:text="@string/clash_logcat" />
+                android:orientation="vertical"
+                android:paddingHorizontal="20dp"
+                android:paddingTop="8dp">
 
-            <View
-                android:layout_width="match_parent"
-                android:layout_height="1dp"
-                android:background="?attr/colorControlHighlight" />
+                <com.github.kr328.clash.design.view.ActionLabel
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:onClick="@{() -> self.requests.offer(Request.StartLogcat.INSTANCE)}"
+                    app:icon="@drawable/ic_baseline_adb"
+                    app:subtext="@string/tap_to_start"
+                    app:text="@string/clash_logcat" />
+            </LinearLayout>
 
             <TextView
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
+                android:layout_marginStart="24dp"
+                android:layout_marginTop="16dp"
+                android:layout_marginBottom="8dp"
                 android:paddingVertical="@dimen/item_padding_vertical"
-                android:paddingStart="@{@dimen/item_header_component_size + @dimen/item_header_margin * 2}"
-                android:paddingEnd="@dimen/item_tailing_margin"
                 android:text="@string/history"
-                android:textColor="?attr/colorControlActivated" />
+                android:textColor="#5E5570" />
 
             <androidx.recyclerview.widget.RecyclerView
                 android:id="@+id/recycler_list"

@@ -21,8 +21,7 @@
                 android:id="@+id/icon_view"
                 android:layout_width="20dp"
                 android:layout_height="20dp"
-                android:layout_gravity="center"
-                android:foregroundTint="@color/color_icon_tint" />
+                android:layout_gravity="center" />
         </FrameLayout>
 
         <LinearLayout

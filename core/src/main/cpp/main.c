@@ -533,7 +533,7 @@ static int open_content_impl(const char *url, char *error, int error_length) {
     return fd;
 }
 
-static void release_jni_object_impl(JNIEnv *env, void *obj) {
+static void release_jni_object_impl(void *obj) {
     TRACE_METHOD();
 
     del_global((jobject) obj);

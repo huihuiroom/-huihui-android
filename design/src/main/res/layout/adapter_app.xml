@@ -40,6 +40,7 @@
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:text="@{app.label}"
+                android:textColor="#2F2440"
                 android:textAppearance="@style/TextAppearance.MaterialComponents.Body1" />
 
             <TextView
@@ -47,6 +48,7 @@
                 android:layout_height="wrap_content"
                 android:layout_marginTop="@dimen/item_text_margin"
                 android:text="@{app.packageName}"
+                android:textColor="#8A7DA3"
                 android:textAppearance="@style/TextAppearance.MaterialComponents.Body2" />
         </LinearLayout>
 

@@ -2,18 +2,10 @@ package com.github.kr328.clash.design
 
 import android.content.Context
 import android.content.Intent
-import android.graphics.Color
-import android.graphics.Typeface
-import android.graphics.drawable.GradientDrawable
 import android.net.Uri
-import android.util.TypedValue
-import android.view.Gravity
 import android.view.View
 import android.widget.EditText
-import android.widget.ImageView
 import android.widget.LinearLayout
-import android.widget.ScrollView
-import android.widget.TextView
 import androidx.appcompat.app.AlertDialog
 import com.github.kr328.clash.core.model.TunnelState
 import com.github.kr328.clash.core.util.trafficDownload
@@ -106,120 +98,12 @@ class MainDesign(context: Context) : Design<MainDesign.Request>(context) {
     }
 
     private fun openDonationDialog() {
-        val textColor = Color.rgb(47, 36, 64)
-        val mutedColor = Color.rgb(138, 125, 163)
-        val softPurple = Color.rgb(108, 92, 231)
-
-        fun dp(value: Int): Int =
-            (value * context.resources.displayMetrics.density + 0.5f).toInt()
-
-        fun roundedBackground(color: Int, radius: Int = 14): GradientDrawable =
-            GradientDrawable().apply {
-                setColor(color)
-                cornerRadius = dp(radius).toFloat()
-            }
-
-        val content = LinearLayout(context).apply {
-            orientation = LinearLayout.VERTICAL
-            setPadding(dp(20), dp(18), dp(20), dp(20))
-            background = roundedBackground(Color.rgb(247, 244, 255), 20)
-        }
-
-        content.addView(
-            TextView(context).apply {
-                text = "喜欢灰灰，可以请开发者喝杯咖啡"
-                setTextColor(textColor)
-                setTextSize(TypedValue.COMPLEX_UNIT_SP, 19f)
-                typeface = Typeface.DEFAULT_BOLD
-                gravity = Gravity.CENTER
-                lineSpacingExtra = dp(4).toFloat()
-            },
-            LinearLayout.LayoutParams(-1, -2)
-        )
-
-        content.addView(
-            TextView(context).apply {
-                text = "灰灰是一款开源软件，如果你觉得灰灰还不错，也愿意支持它继续改进，可以自愿请开发者喝杯咖啡。"
-                setTextColor(mutedColor)
-                setTextSize(TypedValue.COMPLEX_UNIT_SP, 14f)
-                setPadding(0, dp(10), 0, dp(12))
-                lineSpacingExtra = dp(4).toFloat()
-            }
-        )
-
-        val qrImage = ImageView(context).apply {
-            setImageResource(R.drawable.wechat_donate)
-            scaleType = ImageView.ScaleType.FIT_CENTER
-            adjustViewBounds = true
-            background = roundedBackground(Color.WHITE, 14)
-            setPadding(dp(10), dp(10), dp(10), dp(10))
-            isClickable = true
-            isFocusable = true
-            setOnClickListener { showDonationQrPreview() }
-        }
-        content.addView(
-            qrImage,
-            LinearLayout.LayoutParams(-1, dp(300)).apply {
-                topMargin = dp(4)
-                bottomMargin = dp(14)
-            }
-        )
-
-        content.addView(
-            TextView(context).apply {
-                text = "不捐赠也完全不影响正常使用，感谢每一份支持！"
-                setTextColor(mutedColor)
-                setTextSize(TypedValue.COMPLEX_UNIT_SP, 13f)
-                gravity = Gravity.CENTER
-                lineSpacingExtra = dp(4).toFloat()
-            }
-        )
-
-        content.addView(
-            TextView(context).apply {
-                text = "感谢有你，愿我们一起让灰灰变得更好。"
-                setTextColor(softPurple)
-                setTextSize(TypedValue.COMPLEX_UNIT_SP, 13f)
-                typeface = Typeface.DEFAULT_BOLD
-                gravity = Gravity.CENTER
-                setPadding(0, dp(8), 0, 0)
-                lineSpacingExtra = dp(4).toFloat()
-            }
-        )
-
-        content.addView(
-            TextView(context).apply {
-                text = "点击收款码可放大查看。付款由微信完成，本软件不会读取或确认付款状态。"
-                setTextColor(mutedColor)
-                setTextSize(TypedValue.COMPLEX_UNIT_SP, 11f)
-                setPadding(0, dp(12), 0, 0)
-                gravity = Gravity.CENTER
-                lineSpacingExtra = dp(4).toFloat()
-            }
-        )
-
-        val scroll = ScrollView(context).apply {
-            isFillViewport = true
-            addView(content)
-        }
+        val message = "喜欢灰灰，可以请开发者喝杯咖啡。\n\n灰灰是一款开源软件，如果你觉得灰灰还不错，也愿意支持它继续改进，可以自愿请开发者喝杯咖啡。\n\n不捐赠也完全不影响正常使用，感谢每一份支持！"
 
         AlertDialog.Builder(context)
-            .setView(scroll)
+            .setTitle("捐赠支持")
+            .setMessage(message)
             .setPositiveButton("知道了", null)
-            .create()
-            .show()
-    }
-
-    private fun showDonationQrPreview() {
-        val image = ImageView(context).apply {
-            setImageResource(R.drawable.wechat_donate)
-            scaleType = ImageView.ScaleType.FIT_CENTER
-            setBackgroundColor(Color.WHITE)
-            setPadding(16, 16, 16, 16)
-        }
-        AlertDialog.Builder(context)
-            .setView(image)
-            .setPositiveButton("关闭", null)
             .show()
     }
 

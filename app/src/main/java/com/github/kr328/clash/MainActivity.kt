@@ -81,6 +81,7 @@ class MainActivity : BaseActivity<MainDesign>() {
                             design.showAbout(queryAppVersionName())
                         MainDesign.Request.OpenHome -> Unit
                         MainDesign.Request.SwitchMode -> showModeSwitchDialog()
+                        else -> Unit
                     }
                 }
                 if (clashRunning) {

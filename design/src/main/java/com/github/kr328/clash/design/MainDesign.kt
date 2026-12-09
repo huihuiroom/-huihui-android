@@ -2,10 +2,18 @@ package com.github.kr328.clash.design
 
 import android.content.Context
 import android.content.Intent
+import android.graphics.Color
+import android.graphics.Typeface
+import android.graphics.drawable.GradientDrawable
 import android.net.Uri
+import android.util.TypedValue
+import android.view.Gravity
 import android.view.View
 import android.widget.EditText
+import android.widget.ImageView
 import android.widget.LinearLayout
+import android.widget.ScrollView
+import android.widget.TextView
 import androidx.appcompat.app.AlertDialog
 import com.github.kr328.clash.core.model.TunnelState
 import com.github.kr328.clash.core.util.trafficDownload
@@ -88,12 +96,103 @@ class MainDesign(context: Context) : Design<MainDesign.Request>(context) {
                 projectAddressView.setOnClickListener { openProjectAddress() }
                 helpDocumentView.setOnClickListener { openHelpDocument() }
                 feedbackView.setOnClickListener { openFeedbackDialog() }
+                donationView.setOnClickListener { openDonationDialog() }
             }
 
             AlertDialog.Builder(context)
                 .setView(aboutBinding.root)
                 .show()
         }
+    }
+
+    private fun openDonationDialog() {
+        val textColor = Color.rgb(47, 36, 64)
+        val mutedColor = Color.rgb(138, 125, 163)
+
+        fun dp(value: Int): Int =
+            (value * context.resources.displayMetrics.density + 0.5f).toInt()
+
+        fun roundedBackground(color: Int, radius: Int = 14): GradientDrawable =
+            GradientDrawable().apply {
+                setColor(color)
+                cornerRadius = dp(radius).toFloat()
+            }
+
+        fun label(text: String, size: Float, color: Int, bold: Boolean = false): TextView =
+            TextView(context).apply {
+                this.text = text
+                setTextColor(color)
+                setTextSize(TypedValue.COMPLEX_UNIT_SP, size)
+                if (bold) typeface = Typeface.DEFAULT_BOLD
+            }
+
+        val content = LinearLayout(context).apply {
+            orientation = LinearLayout.VERTICAL
+            setPadding(dp(20), dp(18), dp(20), dp(20))
+            background = roundedBackground(Color.rgb(247, 244, 255), 20)
+        }
+
+        content.addView(
+            label("支持灰灰", 22f, textColor, true),
+            LinearLayout.LayoutParams(-1, -2)
+        )
+        content.addView(
+            label("如果灰灰对你有帮助，欢迎自愿扫码支持开发者。", 13f, mutedColor).apply {
+                setPadding(0, dp(6), 0, dp(16))
+            }
+        )
+
+        content.addView(label("微信收款码", 14f, textColor, true))
+        content.addView(
+            label("请使用另一台设备扫码，金额由你自愿决定。", 12f, mutedColor).apply {
+                setPadding(0, dp(5), 0, dp(10))
+            }
+        )
+
+        val qrImage = ImageView(context).apply {
+            setImageResource(R.drawable.wechat_donate)
+            scaleType = ImageView.ScaleType.FIT_CENTER
+            adjustViewBounds = true
+            background = roundedBackground(Color.WHITE, 14)
+            setPadding(dp(10), dp(10), dp(10), dp(10))
+            isClickable = true
+            isFocusable = true
+            setOnClickListener { showDonationQrPreview() }
+        }
+        content.addView(
+            qrImage,
+            LinearLayout.LayoutParams(-1, dp(300))
+        )
+        content.addView(
+            label("点击收款码可放大查看。付款由微信完成，本软件不会读取或确认付款状态。", 11f, mutedColor).apply {
+                setPadding(0, dp(10), 0, 0)
+                gravity = Gravity.CENTER
+            }
+        )
+
+        val scroll = ScrollView(context).apply {
+            isFillViewport = true
+            addView(content)
+        }
+
+        AlertDialog.Builder(context)
+            .setView(scroll)
+            .setPositiveButton("知道了", null)
+            .create()
+            .show()
+    }
+
+    private fun showDonationQrPreview() {
+        val image = ImageView(context).apply {
+            setImageResource(R.drawable.wechat_donate)
+            scaleType = ImageView.ScaleType.FIT_CENTER
+            setBackgroundColor(Color.WHITE)
+            setPadding(16, 16, 16, 16)
+        }
+        AlertDialog.Builder(context)
+            .setView(image)
+            .setPositiveButton("关闭", null)
+            .show()
     }
 
     private fun openOpenSourceLicense() {

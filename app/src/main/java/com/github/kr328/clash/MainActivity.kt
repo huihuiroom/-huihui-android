@@ -262,7 +262,6 @@ class MainActivity : BaseActivity<MainDesign>() {
                 Intent(Intents.ACTION_CLASH_REQUEST_STOP)
                     .setClassName(this, ExternalControlActivity::class.java.name)
                     .addFlags(flags)
-                    .addFlags(flags)
             )
             .setRank(2)
             .build()

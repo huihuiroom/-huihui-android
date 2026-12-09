@@ -119,7 +119,7 @@ class MainDesign(context: Context) : Design<MainDesign.Request>(context) {
                 cornerRadius = dp(radius).toFloat()
             }
 
-        fun label(
+        fun makeLabel(
             text: String,
             size: Float,
             color: Int,
@@ -142,11 +142,11 @@ class MainDesign(context: Context) : Design<MainDesign.Request>(context) {
         }
 
         content.addView(
-            label("喜欢灰灰，可以请开发者喝杯咖啡", 19f, textColor, bold = true, center = true),
+            makeLabel("喜欢灰灰，可以请开发者喝杯咖啡", 19f, textColor, bold = true, center = true),
             LinearLayout.LayoutParams(-1, -2)
         )
         content.addView(
-            label(
+            makeLabel(
                 "灰灰是一款开源软件，如果你觉得灰灰还不错，也愿意支持它继续改进，可以自愿请开发者喝杯咖啡。",
                 14f,
                 mutedColor
@@ -174,7 +174,7 @@ class MainDesign(context: Context) : Design<MainDesign.Request>(context) {
         )
 
         content.addView(
-            label(
+            makeLabel(
                 "不捐赠也完全不影响正常使用，感谢每一份支持！",
                 13f,
                 mutedColor,
@@ -182,7 +182,7 @@ class MainDesign(context: Context) : Design<MainDesign.Request>(context) {
             )
         )
         content.addView(
-            label(
+            makeLabel(
                 "感谢有你，愿我们一起让灰灰变得更好。",
                 13f,
                 softPurple,
@@ -193,7 +193,7 @@ class MainDesign(context: Context) : Design<MainDesign.Request>(context) {
             }
         )
         content.addView(
-            label("点击收款码可放大查看。付款由微信完成，本软件不会读取或确认付款状态。", 11f, mutedColor).apply {
+            makeLabel("点击收款码可放大查看。付款由微信完成，本软件不会读取或确认付款状态。", 11f, mutedColor).apply {
                 setPadding(0, dp(12), 0, 0)
                 gravity = Gravity.CENTER
             }

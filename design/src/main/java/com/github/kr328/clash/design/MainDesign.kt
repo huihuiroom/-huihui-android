@@ -5,7 +5,6 @@ import android.content.Intent
 import android.net.Uri
 import android.view.View
 import android.widget.EditText
-import android.widget.LinearLayout
 import androidx.appcompat.app.AlertDialog
 import com.github.kr328.clash.core.model.TunnelState
 import com.github.kr328.clash.core.util.trafficDownload
@@ -13,6 +12,7 @@ import com.github.kr328.clash.core.util.trafficTotal
 import com.github.kr328.clash.core.util.trafficUpload
 import com.github.kr328.clash.design.databinding.DesignAboutBinding
 import com.github.kr328.clash.design.databinding.DesignMainBinding
+import com.github.kr328.clash.design.databinding.DialogDonationBinding
 import com.github.kr328.clash.design.util.layoutInflater
 import com.github.kr328.clash.design.util.root
 import kotlinx.coroutines.Dispatchers
@@ -98,12 +98,25 @@ class MainDesign(context: Context) : Design<MainDesign.Request>(context) {
     }
 
     private fun openDonationDialog() {
-        val message = "喜欢灰灰，可以请开发者喝杯咖啡。\n\n灰灰是一款开源软件，如果你觉得灰灰还不错，也愿意支持它继续改进，可以自愿请开发者喝杯咖啡。\n\n不捐赠也完全不影响正常使用，感谢每一份支持！"
+        val donationBinding = DialogDonationBinding.inflate(context.layoutInflater).apply {
+            donationQrImage.setImageResource(R.drawable.wechat_donate)
+            donationQrImage.setOnClickListener { showDonationQrPreview() }
+        }
 
         AlertDialog.Builder(context)
-            .setTitle("捐赠支持")
-            .setMessage(message)
+            .setView(donationBinding.root)
             .setPositiveButton("知道了", null)
+            .show()
+    }
+
+    private fun showDonationQrPreview() {
+        val previewBinding = DialogProfileQrCodeBinding.inflate(context.layoutInflater).apply {
+            qrCode.setImageResource(R.drawable.wechat_donate)
+        }
+
+        AlertDialog.Builder(context)
+            .setView(previewBinding.root)
+            .setPositiveButton("关闭", null)
             .show()
     }
 

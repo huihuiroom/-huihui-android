@@ -4,8 +4,9 @@
         android:id="@+id/text_view"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:paddingVertical="@dimen/item_padding_vertical"
-        android:paddingStart="@{@dimen/item_header_component_size + @dimen/item_header_margin * 2}"
-        android:paddingEnd="@dimen/item_tailing_margin"
+        android:paddingTop="18dp"
+        android:paddingBottom="12dp"
+        android:paddingStart="16dp"
+        android:paddingEnd="16dp"
         android:textColor="#5E5570" />
 </layout>

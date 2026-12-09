@@ -5,11 +5,9 @@ import android.net.Uri
 import android.provider.OpenableColumns
 import android.widget.Toast
 import androidx.activity.result.contract.ActivityResultContracts
-import com.github.kr328.clash.core.Clash
 import com.github.kr328.clash.core.model.ConfigurationOverride
 import com.github.kr328.clash.design.MetaFeatureSettingsDesign
 import com.github.kr328.clash.util.clashDir
-import com.github.kr328.clash.util.withClash
 import com.google.android.material.dialog.MaterialAlertDialogBuilder
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.isActive
@@ -21,17 +19,7 @@ import com.github.kr328.clash.design.R
 
 class MetaFeatureSettingsActivity : BaseActivity<MetaFeatureSettingsDesign>() {
     override suspend fun main() {
-        val configuration = runCatching {
-            withClash { queryOverride(Clash.OverrideSlot.Persist) }
-        }.getOrDefault(ConfigurationOverride())
-
-        defer {
-            runCatching {
-                withClash {
-                    patchOverride(Clash.OverrideSlot.Persist, configuration)
-                }
-            }
-        }
+        val configuration = ConfigurationOverride()
 
         val design = MetaFeatureSettingsDesign(
             this,
@@ -49,13 +37,6 @@ class MetaFeatureSettingsActivity : BaseActivity<MetaFeatureSettingsDesign>() {
                     when (it) {
                         MetaFeatureSettingsDesign.Request.ResetOverride -> {
                             if (design.requestResetConfirm()) {
-                                defer {
-                                    runCatching {
-                                        withClash {
-                                            clearOverride(Clash.OverrideSlot.Persist)
-                                        }
-                                    }
-                                }
                                 finish()
                             }
                         }

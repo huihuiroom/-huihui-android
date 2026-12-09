@@ -125,23 +125,27 @@ class MainDesign(context: Context) : Design<MainDesign.Request>(context) {
             background = roundedBackground(Color.rgb(247, 244, 255), 20)
         }
 
-        val titleView = TextView(context).apply {
-            text = "喜欢灰灰，可以请开发者喝杯咖啡"
-            setTextColor(textColor)
-            setTextSize(TypedValue.COMPLEX_UNIT_SP, 19f)
-            typeface = Typeface.DEFAULT_BOLD
-            gravity = Gravity.CENTER
-            lineSpacingExtra = dp(4).toFloat()
-        }
+        val titleView: TextView
+        val introView: TextView
+        val noteView: TextView
+        val thanksView: TextView
+        val tipView: TextView
+
+        titleView = TextView(context)
+        titleView.text = "喜欢灰灰，可以请开发者喝杯咖啡"
+        titleView.setTextColor(textColor)
+        titleView.setTextSize(TypedValue.COMPLEX_UNIT_SP, 19f)
+        titleView.typeface = Typeface.DEFAULT_BOLD
+        titleView.gravity = Gravity.CENTER
+        titleView.lineSpacingExtra = dp(4).toFloat()
         content.addView(titleView, LinearLayout.LayoutParams(-1, -2))
 
-        val introView = TextView(context).apply {
-            text = "灰灰是一款开源软件，如果你觉得灰灰还不错，也愿意支持它继续改进，可以自愿请开发者喝杯咖啡。"
-            setTextColor(mutedColor)
-            setTextSize(TypedValue.COMPLEX_UNIT_SP, 14f)
-            setPadding(0, dp(10), 0, dp(12))
-            lineSpacingExtra = dp(4).toFloat()
-        }
+        introView = TextView(context)
+        introView.text = "灰灰是一款开源软件，如果你觉得灰灰还不错，也愿意支持它继续改进，可以自愿请开发者喝杯咖啡。"
+        introView.setTextColor(mutedColor)
+        introView.setTextSize(TypedValue.COMPLEX_UNIT_SP, 14f)
+        introView.setPadding(0, dp(10), 0, dp(12))
+        introView.lineSpacingExtra = dp(4).toFloat()
         content.addView(introView)
 
         val qrImage = ImageView(context).apply {
@@ -162,34 +166,31 @@ class MainDesign(context: Context) : Design<MainDesign.Request>(context) {
             }
         )
 
-        val noteView = TextView(context).apply {
-            text = "不捐赠也完全不影响正常使用，感谢每一份支持！"
-            setTextColor(mutedColor)
-            setTextSize(TypedValue.COMPLEX_UNIT_SP, 13f)
-            gravity = Gravity.CENTER
-            lineSpacingExtra = dp(4).toFloat()
-        }
+        noteView = TextView(context)
+        noteView.text = "不捐赠也完全不影响正常使用，感谢每一份支持！"
+        noteView.setTextColor(mutedColor)
+        noteView.setTextSize(TypedValue.COMPLEX_UNIT_SP, 13f)
+        noteView.gravity = Gravity.CENTER
+        noteView.lineSpacingExtra = dp(4).toFloat()
         content.addView(noteView)
 
-        val thanksView = TextView(context).apply {
-            text = "感谢有你，愿我们一起让灰灰变得更好。"
-            setTextColor(softPurple)
-            setTextSize(TypedValue.COMPLEX_UNIT_SP, 13f)
-            typeface = Typeface.DEFAULT_BOLD
-            gravity = Gravity.CENTER
-            setPadding(0, dp(8), 0, 0)
-            lineSpacingExtra = dp(4).toFloat()
-        }
+        thanksView = TextView(context)
+        thanksView.text = "感谢有你，愿我们一起让灰灰变得更好。"
+        thanksView.setTextColor(softPurple)
+        thanksView.setTextSize(TypedValue.COMPLEX_UNIT_SP, 13f)
+        thanksView.typeface = Typeface.DEFAULT_BOLD
+        thanksView.gravity = Gravity.CENTER
+        thanksView.setPadding(0, dp(8), 0, 0)
+        thanksView.lineSpacingExtra = dp(4).toFloat()
         content.addView(thanksView)
 
-        val tipView = TextView(context).apply {
-            text = "点击收款码可放大查看。付款由微信完成，本软件不会读取或确认付款状态。"
-            setTextColor(mutedColor)
-            setTextSize(TypedValue.COMPLEX_UNIT_SP, 11f)
-            setPadding(0, dp(12), 0, 0)
-            gravity = Gravity.CENTER
-            lineSpacingExtra = dp(4).toFloat()
-        }
+        tipView = TextView(context)
+        tipView.text = "点击收款码可放大查看。付款由微信完成，本软件不会读取或确认付款状态。"
+        tipView.setTextColor(mutedColor)
+        tipView.setTextSize(TypedValue.COMPLEX_UNIT_SP, 11f)
+        tipView.setPadding(0, dp(12), 0, 0)
+        tipView.gravity = Gravity.CENTER
+        tipView.lineSpacingExtra = dp(4).toFloat()
         content.addView(tipView)
 
         val scroll = ScrollView(context).apply {

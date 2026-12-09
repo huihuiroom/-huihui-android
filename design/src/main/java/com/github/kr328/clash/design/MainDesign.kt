@@ -29,6 +29,7 @@ class MainDesign(context: Context) : Design<MainDesign.Request>(context) {
         OpenHelp,
         OpenAbout,
         OpenHome,
+        SwitchMode,
     }
 
     private val binding = DesignMainBinding

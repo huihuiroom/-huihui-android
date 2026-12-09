@@ -255,7 +255,7 @@ class MainDesign(context: Context) : Design<MainDesign.Request>(context) {
 
     private fun openBrowser(uri: Uri) {
         runCatching {
-            context.startActivity(Intent.ACTION_VIEW, uri))
+            context.startActivity(Intent(Intent.ACTION_VIEW, uri))
         }
     }
 

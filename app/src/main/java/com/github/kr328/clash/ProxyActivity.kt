@@ -4,8 +4,10 @@ import com.github.kr328.clash.common.util.intent
 import com.github.kr328.clash.core.Clash
 import com.github.kr328.clash.design.ProxyDesign
 import com.github.kr328.clash.design.model.ProxyState
+import com.github.kr328.clash.remote.Remote
 import com.github.kr328.clash.util.withClash
 import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.delay
 import kotlinx.coroutines.isActive
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.selects.select
@@ -15,6 +17,9 @@ import kotlinx.coroutines.withContext
 
 class ProxyActivity : BaseActivity<ProxyDesign>() {
     override suspend fun main() {
+        Remote.service.bind()
+        Remote.broadcasts.register()
+
         val mode = runCatching {
             withClash { queryOverride(Clash.OverrideSlot.Session).mode }
         }.getOrNull()
@@ -33,22 +38,24 @@ class ProxyActivity : BaseActivity<ProxyDesign>() {
         setContentDesign(design)
 
         launch {
-            runCatching {
-                withClash {
-                    queryProxyGroupNames(uiStore.proxyExcludeNotSelectable)
+            while (isActive) {
+                val loadedNames = runCatching {
+                    withClash { queryProxyGroupNames(uiStore.proxyExcludeNotSelectable) }
+                }.getOrNull().orEmpty()
+
+                if (loadedNames.isNotEmpty() && names.isEmpty()) {
+                    names.addAll(loadedNames)
+
+                    loadedNames.forEach { name ->
+                        val state = ProxyState("?")
+                        states.add(state)
+                        unorderedStates[name] = state
+                    }
+
+                    design.requests.send(ProxyDesign.Request.ReloadAll)
                 }
-            }.getOrNull()?.let { loadedNames ->
-                if (!isActive || names.isNotEmpty()) return@let
 
-                names.addAll(loadedNames)
-
-                loadedNames.forEach { name ->
-                    val state = ProxyState("?")
-                    states.add(state)
-                    unorderedStates[name] = state
-                }
-
-                design.requests.send(ProxyDesign.Request.ReloadAll)
+                delay(1000)
             }
         }
 
@@ -61,7 +68,7 @@ class ProxyActivity : BaseActivity<ProxyDesign>() {
                                 withClash { queryProxyGroupNames(uiStore.proxyExcludeNotSelectable) }
                             }.getOrDefault(names.toList())
 
-                            if (newNames != names.toList()) {
+                            if (newNames.isNotEmpty() && newNames != names.toList()) {
                                 startActivity(ProxyActivity::class.intent)
 
                                 finish()

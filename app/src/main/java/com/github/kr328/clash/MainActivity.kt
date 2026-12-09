@@ -66,8 +66,9 @@ class MainActivity : BaseActivity<MainDesign>() {
                         MainDesign.Request.OpenProxy -> {
                             if (!clashRunning) {
                                 launch {
-                                    design?.showToast("请先启动服务后再进入代理页", ToastDuration.Short)
+                                    design?.showToast("请先启动服务", ToastDuration.Short)
                                 }
+                                return@onReceive
                             }
                             startActivity(ProxyActivity::class.intent)
                         }
@@ -105,7 +106,7 @@ class MainActivity : BaseActivity<MainDesign>() {
     private fun showModeSwitchDialog() {
         if (!clashRunning) {
             launch {
-                design?.showToast("请先启动服务后再切换模式", ToastDuration.Short)
+                design?.showToast("请先启动服务", ToastDuration.Short)
             }
             return
         }

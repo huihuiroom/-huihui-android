@@ -14,8 +14,12 @@ import kotlinx.coroutines.sync.withPermit
 
 class ProxyActivity : BaseActivity<ProxyDesign>() {
     override suspend fun main() {
-        val mode = withClash { queryOverride(Clash.OverrideSlot.Session).mode }
-        val names = withClash { queryProxyGroupNames(uiStore.proxyExcludeNotSelectable) }
+        val mode = runCatching {
+            withClash { queryOverride(Clash.OverrideSlot.Session).mode }
+        }.getOrNull()
+        val names = runCatching {
+            withClash { queryProxyGroupNames(uiStore.proxyExcludeNotSelectable) }
+        }.getOrDefault(emptyList())
         val states = List(names.size) { ProxyState("?") }
         val unorderedStates = names.indices.map { names[it] to states[it] }.toMap()
         val reloadLock = Semaphore(10)
@@ -36,9 +40,9 @@ class ProxyActivity : BaseActivity<ProxyDesign>() {
                 events.onReceive {
                     when (it) {
                         Event.ProfileLoaded -> {
-                            val newNames = withClash {
-                                queryProxyGroupNames(uiStore.proxyExcludeNotSelectable)
-                            }
+                            val newNames = runCatching {
+                                withClash { queryProxyGroupNames(uiStore.proxyExcludeNotSelectable) }
+                            }.getOrDefault(names)
 
                             if (newNames != names) {
                                 startActivity(ProxyActivity::class.intent)
@@ -63,37 +67,46 @@ class ProxyActivity : BaseActivity<ProxyDesign>() {
                         }
                         is ProxyDesign.Request.Reload -> {
                             launch {
-                                val group = reloadLock.withPermit {
-                                    withClash {
-                                        queryProxyGroup(names[it.index], uiStore.proxySort)
+                                val group = runCatching {
+                                    reloadLock.withPermit {
+                                        withClash {
+                                            queryProxyGroup(names[it.index], uiStore.proxySort)
+                                        }
                                     }
+                                }.getOrNull()
+
+                                if (group != null) {
+                                    val state = states[it.index]
+
+                                    state.now = group.now
+
+                                    design.updateGroup(
+                                        it.index,
+                                        group.proxies,
+                                        group.type == "Selector",
+                                        state,
+                                        unorderedStates
+                                    )
                                 }
-                                val state = states[it.index]
-
-                                state.now = group.now
-
-                                design.updateGroup(
-                                    it.index,
-                                    group.proxies,
-                                    group.type == "Selector",
-                                    state,
-                                    unorderedStates
-                                )
                             }
                         }
                         is ProxyDesign.Request.Select -> {
-                            withClash {
-                                patchSelector(names[it.index], it.name)
+                            runCatching {
+                                withClash {
+                                    patchSelector(names[it.index], it.name)
 
-                                states[it.index].now = it.name
+                                    states[it.index].now = it.name
+                                }
                             }
 
                             design.requestRedrawVisible()
                         }
                         is ProxyDesign.Request.UrlTest -> {
                             launch {
-                                withClash {
-                                    healthCheck(names[it.index])
+                                runCatching {
+                                    withClash {
+                                        healthCheck(names[it.index])
+                                    }
                                 }
 
                                 design.requests.send(ProxyDesign.Request.Reload(it.index))
@@ -102,12 +115,14 @@ class ProxyActivity : BaseActivity<ProxyDesign>() {
                         is ProxyDesign.Request.PatchMode -> {
                             design.showModeSwitchTips()
 
-                            withClash {
-                                val o = queryOverride(Clash.OverrideSlot.Session)
+                            runCatching {
+                                withClash {
+                                    val o = queryOverride(Clash.OverrideSlot.Session)
 
-                                o.mode = it.mode
+                                    o.mode = it.mode
 
-                                patchOverride(Clash.OverrideSlot.Session, o)
+                                    patchOverride(Clash.OverrideSlot.Session, o)
+                                }
                             }
                         }
                     }

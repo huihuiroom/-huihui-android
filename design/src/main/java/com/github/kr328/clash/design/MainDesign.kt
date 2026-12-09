@@ -13,7 +13,6 @@ import com.github.kr328.clash.core.util.trafficUpload
 import com.github.kr328.clash.design.databinding.DesignAboutBinding
 import com.github.kr328.clash.design.databinding.DesignMainBinding
 import com.github.kr328.clash.design.databinding.DialogDonationBinding
-import com.github.kr328.clash.design.databinding.DialogProfileQrCodeBinding
 import com.github.kr328.clash.design.util.layoutInflater
 import com.github.kr328.clash.design.util.root
 import kotlinx.coroutines.Dispatchers
@@ -101,23 +100,11 @@ class MainDesign(context: Context) : Design<MainDesign.Request>(context) {
     private fun openDonationDialog() {
         val donationBinding = DialogDonationBinding.inflate(context.layoutInflater).apply {
             donationQrImage.setImageResource(R.drawable.wechat_donate)
-            donationQrImage.setOnClickListener { showDonationQrPreview() }
         }
 
         AlertDialog.Builder(context)
             .setView(donationBinding.root)
             .setPositiveButton("知道了", null)
-            .show()
-    }
-
-    private fun showDonationQrPreview() {
-        val previewBinding = DialogProfileQrCodeBinding.inflate(context.layoutInflater).apply {
-            qrCode.setImageResource(R.drawable.wechat_donate)
-        }
-
-        AlertDialog.Builder(context)
-            .setView(previewBinding.root)
-            .setPositiveButton("关闭", null)
             .show()
     }
 

@@ -148,6 +148,7 @@ class MainDesign(context: Context) : Design<MainDesign.Request>(context) {
         binding.self = this
         binding.uploadText = "0 B"
         binding.downloadText = "0 B"
+        binding.mode = context.getString(R.string.rule_mode)
     }
 
     fun request(request: Request) {

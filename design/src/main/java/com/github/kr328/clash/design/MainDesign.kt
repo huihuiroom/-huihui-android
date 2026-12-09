@@ -119,7 +119,13 @@ class MainDesign(context: Context) : Design<MainDesign.Request>(context) {
                 cornerRadius = dp(radius).toFloat()
             }
 
-        fun label(text: String, size: Float, color: Int, bold: Boolean = false, center: Boolean = false): TextView =
+        fun label(
+            text: String,
+            size: Float,
+            color: Int,
+            bold: Boolean = false,
+            center: Boolean = false
+        ): TextView =
             TextView(context).apply {
                 this.text = text
                 setTextColor(color)
@@ -136,7 +142,7 @@ class MainDesign(context: Context) : Design<MainDesign.Request>(context) {
         }
 
         content.addView(
-            label("喜欢灰灰，可以请开发者喝杯咖啡", 19f, textColor, true, true),
+            label("喜欢灰灰，可以请开发者喝杯咖啡", 19f, textColor, bold = true, center = true),
             LinearLayout.LayoutParams(-1, -2)
         )
         content.addView(
@@ -180,8 +186,8 @@ class MainDesign(context: Context) : Design<MainDesign.Request>(context) {
                 "感谢有你，愿我们一起让灰灰变得更好。",
                 13f,
                 softPurple,
-                true,
-                true
+                bold = true,
+                center = true
             ).apply {
                 setPadding(0, dp(8), 0, 0)
             }
@@ -249,7 +255,7 @@ class MainDesign(context: Context) : Design<MainDesign.Request>(context) {
 
     private fun openBrowser(uri: Uri) {
         runCatching {
-            context.startActivity(Intent(Intent.ACTION_VIEW, uri))
+            context.startActivity(Intent.ACTION_VIEW, uri))
         }
     }
 

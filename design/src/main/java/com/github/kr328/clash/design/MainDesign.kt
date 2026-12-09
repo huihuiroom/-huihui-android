@@ -108,6 +108,7 @@ class MainDesign(context: Context) : Design<MainDesign.Request>(context) {
     private fun openDonationDialog() {
         val textColor = Color.rgb(47, 36, 64)
         val mutedColor = Color.rgb(138, 125, 163)
+        val softPurple = Color.rgb(108, 92, 231)
 
         fun dp(value: Int): Int =
             (value * context.resources.displayMetrics.density + 0.5f).toInt()
@@ -118,12 +119,14 @@ class MainDesign(context: Context) : Design<MainDesign.Request>(context) {
                 cornerRadius = dp(radius).toFloat()
             }
 
-        fun label(text: String, size: Float, color: Int, bold: Boolean = false): TextView =
+        fun label(text: String, size: Float, color: Int, bold: Boolean = false, center: Boolean = false): TextView =
             TextView(context).apply {
                 this.text = text
                 setTextColor(color)
                 setTextSize(TypedValue.COMPLEX_UNIT_SP, size)
                 if (bold) typeface = Typeface.DEFAULT_BOLD
+                if (center) gravity = Gravity.CENTER
+                lineSpacingExtra = dp(4).toFloat()
             }
 
         val content = LinearLayout(context).apply {
@@ -133,19 +136,16 @@ class MainDesign(context: Context) : Design<MainDesign.Request>(context) {
         }
 
         content.addView(
-            label("支持灰灰", 22f, textColor, true),
+            label("喜欢灰灰，可以请开发者喝杯咖啡", 19f, textColor, true, true),
             LinearLayout.LayoutParams(-1, -2)
         )
         content.addView(
-            label("做这个小项目花了不少时间和精力，能被你用到已经很开心啦。", 13f, mutedColor).apply {
-                setPadding(0, dp(6), 0, dp(16))
-            }
-        )
-
-        content.addView(label("微信收款码", 14f, textColor, true))
-        content.addView(
-            label("如果觉得还不错，可以扫码支持一下创作者。", 12f, mutedColor).apply {
-                setPadding(0, dp(5), 0, dp(10))
+            label(
+                "灰灰是一款开源软件，如果你觉得灰灰还不错，也愿意支持它继续改进，可以自愿请开发者喝杯咖啡。",
+                14f,
+                mutedColor
+            ).apply {
+                setPadding(0, dp(10), 0, dp(12))
             }
         )
 
@@ -161,11 +161,34 @@ class MainDesign(context: Context) : Design<MainDesign.Request>(context) {
         }
         content.addView(
             qrImage,
-            LinearLayout.LayoutParams(-1, dp(300))
+            LinearLayout.LayoutParams(-1, dp(300)).apply {
+                topMargin = dp(4)
+                bottomMargin = dp(14)
+            }
+        )
+
+        content.addView(
+            label(
+                "不捐赠也完全不影响正常使用，感谢每一份支持！",
+                13f,
+                mutedColor,
+                center = true
+            )
+        )
+        content.addView(
+            label(
+                "感谢有你，愿我们一起让灰灰变得更好。",
+                13f,
+                softPurple,
+                true,
+                true
+            ).apply {
+                setPadding(0, dp(8), 0, 0)
+            }
         )
         content.addView(
             label("点击收款码可放大查看。付款由微信完成，本软件不会读取或确认付款状态。", 11f, mutedColor).apply {
-                setPadding(0, dp(10), 0, 0)
+                setPadding(0, dp(12), 0, 0)
                 gravity = Gravity.CENTER
             }
         )

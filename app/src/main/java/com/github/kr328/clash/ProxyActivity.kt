@@ -17,11 +17,9 @@ class ProxyActivity : BaseActivity<ProxyDesign>() {
         val mode = runCatching {
             withClash { queryOverride(Clash.OverrideSlot.Session).mode }
         }.getOrNull()
-        val names = runCatching {
-            withClash { queryProxyGroupNames(uiStore.proxyExcludeNotSelectable) }
-        }.getOrDefault(emptyList())
-        val states = List(names.size) { ProxyState("?") }
-        val unorderedStates = names.indices.map { names[it] to states[it] }.toMap()
+        val names = mutableListOf<String>()
+        val states = mutableListOf<ProxyState>()
+        val unorderedStates = mutableMapOf<String, ProxyState>()
         val reloadLock = Semaphore(10)
 
         val design = ProxyDesign(
@@ -33,7 +31,25 @@ class ProxyActivity : BaseActivity<ProxyDesign>() {
 
         setContentDesign(design)
 
-        design.requests.send(ProxyDesign.Request.ReloadAll)
+        launch {
+            runCatching {
+                withClash {
+                    queryProxyGroupNames(uiStore.proxyExcludeNotSelectable)
+                }
+            }.getOrNull()?.let { loadedNames ->
+                if (!isActive || names.isNotEmpty()) return@let
+
+                names.addAll(loadedNames)
+
+                loadedNames.forEach { name ->
+                    val state = ProxyState("?")
+                    states.add(state)
+                    unorderedStates[name] = state
+                }
+
+                design.requests.send(ProxyDesign.Request.ReloadAll)
+            }
+        }
 
         while (isActive) {
             select<Unit> {
@@ -42,9 +58,9 @@ class ProxyActivity : BaseActivity<ProxyDesign>() {
                         Event.ProfileLoaded -> {
                             val newNames = runCatching {
                                 withClash { queryProxyGroupNames(uiStore.proxyExcludeNotSelectable) }
-                            }.getOrDefault(names)
+                            }.getOrDefault(names.toList())
 
-                            if (newNames != names) {
+                            if (newNames != names.toList()) {
                                 startActivity(ProxyActivity::class.intent)
 
                                 finish()
@@ -66,6 +82,8 @@ class ProxyActivity : BaseActivity<ProxyDesign>() {
                             }
                         }
                         is ProxyDesign.Request.Reload -> {
+                            if (it.index < 0 || it.index >= names.size) return@onReceive
+
                             launch {
                                 val group = runCatching {
                                     reloadLock.withPermit {

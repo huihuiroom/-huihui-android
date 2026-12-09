@@ -2,6 +2,7 @@
 <layout xmlns:android="http://schemas.android.com/apk/res/android">
     <data>
         <variable name="versionName" type="String" />
+        <variable name="self" type="com.github.kr328.clash.design.MainDesign" />
     </data>
 
     <LinearLayout
@@ -74,7 +75,11 @@
                     <LinearLayout
                         android:layout_width="match_parent"
                         android:layout_height="52dp"
+                        android:clickable="true"
+                        android:focusable="true"
+                        android:foreground="?attr/selectableItemBackground"
                         android:gravity="center_vertical"
+                        android:onClick="@{() -> self.openOpenSourceLicense()}"
                         android:orientation="horizontal"
                         android:paddingHorizontal="16dp">
 
@@ -110,7 +115,11 @@
                     <LinearLayout
                         android:layout_width="match_parent"
                         android:layout_height="52dp"
+                        android:clickable="true"
+                        android:focusable="true"
+                        android:foreground="?attr/selectableItemBackground"
                         android:gravity="center_vertical"
+                        android:onClick="@{() -> self.openProjectAddress()}"
                         android:orientation="horizontal"
                         android:paddingHorizontal="16dp">
 
@@ -146,7 +155,11 @@
                     <LinearLayout
                         android:layout_width="match_parent"
                         android:layout_height="52dp"
+                        android:clickable="true"
+                        android:focusable="true"
+                        android:foreground="?attr/selectableItemBackground"
                         android:gravity="center_vertical"
+                        android:onClick="@{() -> self.openHelpDocument()}"
                         android:orientation="horizontal"
                         android:paddingHorizontal="16dp">
 
@@ -182,7 +195,11 @@
                     <LinearLayout
                         android:layout_width="match_parent"
                         android:layout_height="52dp"
+                        android:clickable="true"
+                        android:focusable="true"
+                        android:foreground="?attr/selectableItemBackground"
                         android:gravity="center_vertical"
+                        android:onClick="@{() -> self.openFeedbackDialog()}"
                         android:orientation="horizontal"
                         android:paddingHorizontal="16dp">
 

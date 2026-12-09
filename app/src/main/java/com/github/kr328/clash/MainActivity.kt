@@ -15,6 +15,7 @@ import androidx.core.graphics.drawable.IconCompat
 import com.github.kr328.clash.common.constants.Intents
 import com.github.kr328.clash.common.util.intent
 import com.github.kr328.clash.common.util.ticker
+import com.github.kr328.clash.core.model.TunnelState
 import com.github.kr328.clash.design.MainDesign
 import com.github.kr328.clash.design.ui.ToastDuration
 import com.github.kr328.clash.util.startClashService
@@ -79,6 +80,7 @@ class MainActivity : BaseActivity<MainDesign>() {
                         MainDesign.Request.OpenAbout ->
                             design.showAbout(queryAppVersionName())
                         MainDesign.Request.OpenHome -> Unit
+                        MainDesign.Request.SwitchMode -> showModeSwitchDialog()
                     }
                 }
                 if (clashRunning) {
@@ -88,6 +90,34 @@ class MainActivity : BaseActivity<MainDesign>() {
                 }
             }
         }
+    }
+
+    private fun showModeSwitchDialog() {
+        val modes = arrayOf(
+            TunnelState.Mode.Rule,
+            TunnelState.Mode.Global,
+            TunnelState.Mode.Direct
+        )
+        val labels = arrayOf(
+            getString(DesignR.string.rule_mode),
+            getString(DesignR.string.global_mode),
+            getString(DesignR.string.direct_mode)
+        )
+
+        AlertDialog.Builder(this)
+            .setTitle("切换模式")
+            .setItems(labels) { _, which ->
+                launch {
+                    runCatching {
+                        withClash {
+                            val override = queryOverride(Clash.OverrideSlot.Session)
+                            override.mode = modes[which]
+                            patchOverride(Clash.OverrideSlot.Session, override)
+                        }
+                    }
+                }
+            }
+            .show()
     }
 
     private fun showDisclaimer() {

@@ -2,15 +2,16 @@ package com.github.kr328.clash
 
 import com.github.kr328.clash.common.util.intent
 import com.github.kr328.clash.core.Clash
-import com.github.kr328.clash.core.model.Proxy
 import com.github.kr328.clash.design.ProxyDesign
 import com.github.kr328.clash.design.model.ProxyState
 import com.github.kr328.clash.util.withClash
+import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.isActive
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.selects.select
 import kotlinx.coroutines.sync.Semaphore
 import kotlinx.coroutines.sync.withPermit
+import kotlinx.coroutines.withContext
 
 class ProxyActivity : BaseActivity<ProxyDesign>() {
     override suspend fun main() {
@@ -109,15 +110,17 @@ class ProxyActivity : BaseActivity<ProxyDesign>() {
                             }
                         }
                         is ProxyDesign.Request.Select -> {
-                            runCatching {
-                                withClash {
-                                    patchSelector(names[it.index], it.name)
+                            launch {
+                                runCatching {
+                                    withClash {
+                                        patchSelector(names[it.index], it.name)
 
-                                    states[it.index].now = it.name
+                                        states[it.index].now = it.name
+                                    }
                                 }
-                            }
 
-                            design.requestRedrawVisible()
+                                design.requestRedrawVisible()
+                            }
                         }
                         is ProxyDesign.Request.UrlTest -> {
                             launch {
@@ -131,15 +134,21 @@ class ProxyActivity : BaseActivity<ProxyDesign>() {
                             }
                         }
                         is ProxyDesign.Request.PatchMode -> {
-                            design.showModeSwitchTips()
+                            launch {
+                                withContext(Dispatchers.Main) {
+                                    runCatching {
+                                        design.showModeSwitchTips()
+                                    }
+                                }
 
-                            runCatching {
-                                withClash {
-                                    val o = queryOverride(Clash.OverrideSlot.Session)
+                                runCatching {
+                                    withClash {
+                                        val o = queryOverride(Clash.OverrideSlot.Session)
 
-                                    o.mode = it.mode
+                                        o.mode = it.mode
 
-                                    patchOverride(Clash.OverrideSlot.Session, o)
+                                        patchOverride(Clash.OverrideSlot.Session, o)
+                                    }
                                 }
                             }
                         }

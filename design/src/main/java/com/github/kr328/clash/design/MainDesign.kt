@@ -137,14 +137,14 @@ class MainDesign(context: Context) : Design<MainDesign.Request>(context) {
             LinearLayout.LayoutParams(-1, -2)
         )
         content.addView(
-            label("如果灰灰对你有帮助，欢迎自愿扫码支持开发者。", 13f, mutedColor).apply {
+            label("做这个小项目花了不少时间和精力，能被你用到已经很开心啦。", 13f, mutedColor).apply {
                 setPadding(0, dp(6), 0, dp(16))
             }
         )
 
         content.addView(label("微信收款码", 14f, textColor, true))
         content.addView(
-            label("请使用另一台设备扫码，金额由你自愿决定。", 12f, mutedColor).apply {
+            label("如果觉得还不错，可以扫码支持一下创作者。", 12f, mutedColor).apply {
                 setPadding(0, dp(5), 0, dp(10))
             }
         )

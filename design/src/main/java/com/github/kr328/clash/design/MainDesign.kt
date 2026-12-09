@@ -5,6 +5,7 @@ import android.content.Intent
 import android.net.Uri
 import android.view.View
 import android.widget.EditText
+import android.widget.LinearLayout
 import androidx.appcompat.app.AlertDialog
 import com.github.kr328.clash.core.model.TunnelState
 import com.github.kr328.clash.core.util.trafficDownload
@@ -82,6 +83,11 @@ class MainDesign(context: Context) : Design<MainDesign.Request>(context) {
         withContext(Dispatchers.Main) {
             val aboutBinding = DesignAboutBinding.inflate(context.layoutInflater).apply {
                 this.versionName = versionName
+
+                openSourceLicenseView.setOnClickListener { openOpenSourceLicense() }
+                projectAddressView.setOnClickListener { openProjectAddress() }
+                helpDocumentView.setOnClickListener { openHelpDocument() }
+                feedbackView.setOnClickListener { openFeedbackDialog() }
             }
 
             AlertDialog.Builder(context)
@@ -90,19 +96,19 @@ class MainDesign(context: Context) : Design<MainDesign.Request>(context) {
         }
     }
 
-    fun openOpenSourceLicense() {
+    private fun openOpenSourceLicense() {
         openBrowser(Uri.parse("https://github.com/MetaCubeX/ClashMetaForAndroid"))
     }
 
-    fun openProjectAddress() {
+    private fun openProjectAddress() {
         openBrowser(Uri.parse("https://github.com/huihuiroom/-huihui-android"))
     }
 
-    fun openHelpDocument() {
+    private fun openHelpDocument() {
         requests.trySend(Request.OpenHelp)
     }
 
-    fun openFeedbackDialog() {
+    private fun openFeedbackDialog() {
         val input = EditText(context).apply {
             hint = "请输入反馈内容"
             setHintTextColor(0xFF8A7DA3.toInt())

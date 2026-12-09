@@ -6,6 +6,7 @@ import android.content.pm.PackageManager
 import android.os.Build
 import android.os.Bundle
 import android.view.LayoutInflater
+import android.widget.Toast
 import androidx.activity.result.contract.ActivityResultContracts
 import androidx.activity.result.contract.ActivityResultContracts.RequestPermission
 import androidx.core.content.ContextCompat
@@ -62,8 +63,12 @@ class MainActivity : BaseActivity<MainDesign>() {
                             else
                                 design.startClash()
                         }
-                        MainDesign.Request.OpenProxy ->
+                        MainDesign.Request.OpenProxy -> {
+                            if (!clashRunning) {
+                                Toast.makeText(this, "请先启动服务后再进入代理页", ToastDuration.Short.toInt()).show()
+                            }
                             startActivity(ProxyActivity::class.intent)
+                        }
                         MainDesign.Request.OpenProfiles ->
                             startActivity(ProfilesActivity::class.intent)
                         MainDesign.Request.OpenProviders ->
@@ -96,6 +101,11 @@ class MainActivity : BaseActivity<MainDesign>() {
     }
 
     private fun showModeSwitchDialog() {
+        if (!clashRunning) {
+            Toast.makeText(this, "请先启动服务后再切换模式", ToastDuration.Short.toInt()).show()
+            return
+        }
+
         val modes = arrayOf(
             TunnelState.Mode.Rule,
             TunnelState.Mode.Global,
@@ -143,14 +153,16 @@ class MainActivity : BaseActivity<MainDesign>() {
     private suspend fun MainDesign.fetch() {
         setClashRunning(clashRunning)
 
-        val state = withClash {
-            queryTunnelState()
-        }
-        val providers = withClash {
-            queryProviders()
-        }
+        val state = runCatching {
+            withClash { queryTunnelState() }
+        }.getOrNull()
+        val providers = runCatching {
+            withClash { queryProviders() }
+        }.getOrDefault(emptyList())
 
-        setMode(state.mode)
+        if (state != null) {
+            setMode(state.mode)
+        }
         setHasProviders(providers.isNotEmpty())
 
         withProfile {

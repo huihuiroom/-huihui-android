@@ -4,28 +4,28 @@
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:layout_marginHorizontal="16dp"
-        android:layout_marginVertical="7dp"
+        android:layout_marginVertical="9dp"
         android:background="@drawable/bg_settings_group"
         android:clickable="true"
         android:foreground="?attr/selectableItemBackground"
         android:focusable="true"
-        android:minHeight="58dp"
-        android:paddingStart="16dp"
-        android:paddingEnd="16dp"
-        android:paddingTop="12dp"
-        android:paddingBottom="12dp">
+        android:minHeight="70dp"
+        android:paddingStart="18dp"
+        android:paddingEnd="18dp"
+        android:paddingTop="15dp"
+        android:paddingBottom="15dp">
 
         <FrameLayout
-            android:layout_width="34dp"
-            android:layout_height="34dp"
+            android:layout_width="38dp"
+            android:layout_height="38dp"
             android:background="@drawable/bg_icon_rounded"
             android:layout_centerVertical="true"
-            android:layout_marginEnd="14dp">
+            android:layout_marginEnd="16dp">
 
             <View
                 android:id="@+id/icon_view"
-                android:layout_width="19dp"
-                android:layout_height="19dp"
+                android:layout_width="21dp"
+                android:layout_height="21dp"
                 android:layout_gravity="center"
                 android:clickable="false"
                 android:focusable="false" />
@@ -44,14 +44,14 @@
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:textColor="#2F2440"
-                android:textSize="15sp"
+                android:textSize="16sp"
                 android:textAppearance="@style/TextAppearance.MaterialComponents.Body1" />
 
             <TextView
                 android:id="@+id/summary_view"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:layout_marginTop="4dp"
+                android:layout_marginTop="6dp"
                 android:textColor="#8A7DA3"
                 android:textSize="13sp"
                 android:textAppearance="@style/TextAppearance.MaterialComponents.Body2" />

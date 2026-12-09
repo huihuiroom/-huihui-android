@@ -1,7 +1,10 @@
 package com.github.kr328.clash.design
 
 import android.content.Context
+import android.content.Intent
+import android.net.Uri
 import android.view.View
+import android.widget.EditText
 import androidx.appcompat.app.AlertDialog
 import com.github.kr328.clash.core.model.TunnelState
 import com.github.kr328.clash.core.util.trafficDownload
@@ -77,13 +80,48 @@ class MainDesign(context: Context) : Design<MainDesign.Request>(context) {
 
     suspend fun showAbout(versionName: String) {
         withContext(Dispatchers.Main) {
-            val binding = DesignAboutBinding.inflate(context.layoutInflater).apply {
+            val aboutBinding = DesignAboutBinding.inflate(context.layoutInflater).apply {
                 this.versionName = versionName
             }
 
             AlertDialog.Builder(context)
-                .setView(binding.root)
+                .setView(aboutBinding.root)
                 .show()
+        }
+    }
+
+    fun openOpenSourceLicense() {
+        openBrowser(Uri.parse("https://github.com/MetaCubeX/ClashMetaForAndroid"))
+    }
+
+    fun openProjectAddress() {
+        openBrowser(Uri.parse("https://github.com/huihuiroom/-huihui-android"))
+    }
+
+    fun openHelpDocument() {
+        requests.trySend(Request.OpenHelp)
+    }
+
+    fun openFeedbackDialog() {
+        val input = EditText(context).apply {
+            hint = "请输入反馈内容"
+            setHintTextColor(0xFF8A7DA3.toInt())
+            setTextColor(0xFF2F2440.toInt())
+            setPadding(48, 32, 48, 32)
+            minLines = 4
+        }
+
+        AlertDialog.Builder(context)
+            .setTitle("反馈建议")
+            .setView(input)
+            .setPositiveButton(R.string.ok, null)
+            .setNegativeButton(R.string.cancel, null)
+            .show()
+    }
+
+    private fun openBrowser(uri: Uri) {
+        runCatching {
+            context.startActivity(Intent(Intent.ACTION_VIEW, uri))
         }
     }
 

@@ -24,6 +24,7 @@ import com.github.kr328.clash.util.stopClashService
 import com.github.kr328.clash.util.withClash
 import com.github.kr328.clash.util.withProfile
 import com.github.kr328.clash.core.bridge.*
+import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.isActive
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.selects.select
@@ -64,7 +65,9 @@ class MainActivity : BaseActivity<MainDesign>() {
                         }
                         MainDesign.Request.OpenProxy -> {
                             if (!clashRunning) {
-                                design?.showToast("请先启动服务后再进入代理页", ToastDuration.Short)
+                                launch {
+                                    design?.showToast("请先启动服务后再进入代理页", ToastDuration.Short)
+                                }
                             }
                             startActivity(ProxyActivity::class.intent)
                         }
@@ -101,7 +104,9 @@ class MainActivity : BaseActivity<MainDesign>() {
 
     private fun showModeSwitchDialog() {
         if (!clashRunning) {
-            design?.showToast("请先启动服务后再切换模式", ToastDuration.Short)
+            launch {
+                design?.showToast("请先启动服务后再切换模式", ToastDuration.Short)
+            }
             return
         }
 

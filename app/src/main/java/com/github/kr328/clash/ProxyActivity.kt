@@ -4,28 +4,24 @@ import com.github.kr328.clash.common.util.intent
 import com.github.kr328.clash.core.Clash
 import com.github.kr328.clash.design.ProxyDesign
 import com.github.kr328.clash.design.model.ProxyState
-import com.github.kr328.clash.remote.Remote
+import com.github.kr328.clash.design.ui.ToastDuration
 import com.github.kr328.clash.util.withClash
-import kotlinx.coroutines.Dispatchers
-import kotlinx.coroutines.delay
 import kotlinx.coroutines.isActive
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.selects.select
 import kotlinx.coroutines.sync.Semaphore
 import kotlinx.coroutines.sync.withPermit
-import kotlinx.coroutines.withContext
 
 class ProxyActivity : BaseActivity<ProxyDesign>() {
     override suspend fun main() {
-        Remote.service.bind()
-        Remote.broadcasts.register()
-
         val mode = runCatching {
             withClash { queryOverride(Clash.OverrideSlot.Session).mode }
         }.getOrNull()
-        val names = mutableListOf<String>()
-        val states = mutableListOf<ProxyState>()
-        val unorderedStates = mutableMapOf<String, ProxyState>()
+        val names = runCatching {
+            withClash { queryProxyGroupNames(uiStore.proxyExcludeNotSelectable) }
+        }.getOrDefault(emptyList())
+        val states = List(names.size) { ProxyState("?") }
+        val unorderedStates = names.indices.map { names[it] to states[it] }.toMap()
         val reloadLock = Semaphore(10)
 
         val design = ProxyDesign(
@@ -37,27 +33,7 @@ class ProxyActivity : BaseActivity<ProxyDesign>() {
 
         setContentDesign(design)
 
-        launch {
-            while (isActive) {
-                val loadedNames = runCatching {
-                    withClash { queryProxyGroupNames(uiStore.proxyExcludeNotSelectable) }
-                }.getOrNull().orEmpty()
-
-                if (loadedNames.isNotEmpty() && names.isEmpty()) {
-                    names.addAll(loadedNames)
-
-                    loadedNames.forEach { name ->
-                        val state = ProxyState("?")
-                        states.add(state)
-                        unorderedStates[name] = state
-                    }
-
-                    design.requests.send(ProxyDesign.Request.ReloadAll)
-                }
-
-                delay(1000)
-            }
-        }
+        design.requests.send(ProxyDesign.Request.ReloadAll)
 
         while (isActive) {
             select<Unit> {
@@ -66,9 +42,9 @@ class ProxyActivity : BaseActivity<ProxyDesign>() {
                         Event.ProfileLoaded -> {
                             val newNames = runCatching {
                                 withClash { queryProxyGroupNames(uiStore.proxyExcludeNotSelectable) }
-                            }.getOrDefault(names.toList())
+                            }.getOrDefault(names)
 
-                            if (newNames.isNotEmpty() && newNames != names.toList()) {
+                            if (newNames != names) {
                                 startActivity(ProxyActivity::class.intent)
 
                                 finish()
@@ -117,19 +93,31 @@ class ProxyActivity : BaseActivity<ProxyDesign>() {
                             }
                         }
                         is ProxyDesign.Request.Select -> {
-                            launch {
-                                runCatching {
-                                    withClash {
-                                        patchSelector(names[it.index], it.name)
-
-                                        states[it.index].now = it.name
-                                    }
+                            if (!clashRunning) {
+                                launch {
+                                    design.showToast("请先启动服务", ToastDuration.Short)
                                 }
-
-                                design.requestRedrawVisible()
+                                return@onReceive
                             }
+
+                            runCatching {
+                                withClash {
+                                    patchSelector(names[it.index], it.name)
+
+                                    states[it.index].now = it.name
+                                }
+                            }
+
+                            design.requestRedrawVisible()
                         }
                         is ProxyDesign.Request.UrlTest -> {
+                            if (!clashRunning) {
+                                launch {
+                                    design.showToast("请先启动服务", ToastDuration.Short)
+                                }
+                                return@onReceive
+                            }
+
                             launch {
                                 runCatching {
                                     withClash {
@@ -141,21 +129,22 @@ class ProxyActivity : BaseActivity<ProxyDesign>() {
                             }
                         }
                         is ProxyDesign.Request.PatchMode -> {
-                            launch {
-                                withContext(Dispatchers.Main) {
-                                    runCatching {
-                                        design.showModeSwitchTips()
-                                    }
+                            if (!clashRunning) {
+                                launch {
+                                    design.showToast("请先启动服务", ToastDuration.Short)
                                 }
+                                return@onReceive
+                            }
 
-                                runCatching {
-                                    withClash {
-                                        val o = queryOverride(Clash.OverrideSlot.Session)
+                            design.showModeSwitchTips()
 
-                                        o.mode = it.mode
+                            runCatching {
+                                withClash {
+                                    val o = queryOverride(Clash.OverrideSlot.Session)
 
-                                        patchOverride(Clash.OverrideSlot.Session, o)
-                                    }
+                                    o.mode = it.mode
+
+                                    patchOverride(Clash.OverrideSlot.Session, o)
                                 }
                             }
                         }

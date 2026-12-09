@@ -19,7 +19,6 @@ import com.github.kr328.clash.core.Clash
 import com.github.kr328.clash.core.model.TunnelState
 import com.github.kr328.clash.design.MainDesign
 import com.github.kr328.clash.design.ui.ToastDuration
-import com.github.kr328.clash.remote.Remote
 import com.github.kr328.clash.util.startClashService
 import com.github.kr328.clash.util.stopClashService
 import com.github.kr328.clash.util.withClash
@@ -41,8 +40,6 @@ class MainActivity : BaseActivity<MainDesign>() {
 
         setContentDesign(design)
 
-        Remote.service.bind()
-        Remote.broadcasts.register()
         design.fetch()
 
         val ticker = ticker(TimeUnit.SECONDS.toMillis(1))
@@ -66,18 +63,8 @@ class MainActivity : BaseActivity<MainDesign>() {
                             else
                                 design.startClash()
                         }
-                        MainDesign.Request.OpenProxy -> {
-                            if (!clashRunning) {
-                                launch {
-                                    design?.showToast("请先启动服务", ToastDuration.Short)
-                                }
-                                return@onReceive
-                            }
-
-                            Remote.service.bind()
-                            Remote.broadcasts.register()
+                        MainDesign.Request.OpenProxy ->
                             startActivity(ProxyActivity::class.intent)
-                        }
                         MainDesign.Request.OpenProfiles ->
                             startActivity(ProfilesActivity::class.intent)
                         MainDesign.Request.OpenProviders ->

@@ -14,12 +14,20 @@ import kotlinx.coroutines.sync.withPermit
 
 class ProxyActivity : BaseActivity<ProxyDesign>() {
     override suspend fun main() {
-        val mode = runCatching {
-            withClash { queryOverride(Clash.OverrideSlot.Session).mode }
-        }.getOrNull()
-        val names = runCatching {
-            withClash { queryProxyGroupNames(uiStore.proxyExcludeNotSelectable) }
-        }.getOrDefault(emptyList())
+        val mode = if (clashRunning) {
+            runCatching {
+                withClash { queryOverride(Clash.OverrideSlot.Session).mode }
+            }.getOrNull()
+        } else {
+            null
+        }
+        val names = if (clashRunning) {
+            runCatching {
+                withClash { queryProxyGroupNames(uiStore.proxyExcludeNotSelectable) }
+            }.getOrDefault(emptyList())
+        } else {
+            emptyList()
+        }
         val states = List(names.size) { ProxyState("?") }
         val unorderedStates = names.indices.map { names[it] to states[it] }.toMap()
         val reloadLock = Semaphore(10)
@@ -33,13 +41,17 @@ class ProxyActivity : BaseActivity<ProxyDesign>() {
 
         setContentDesign(design)
 
-        design.requests.send(ProxyDesign.Request.ReloadAll)
+        if (clashRunning) {
+            design.requests.send(ProxyDesign.Request.ReloadAll)
+        }
 
         while (isActive) {
             select<Unit> {
                 events.onReceive {
                     when (it) {
                         Event.ProfileLoaded -> {
+                            if (!clashRunning) return@onReceive
+
                             val newNames = runCatching {
                                 withClash { queryProxyGroupNames(uiStore.proxyExcludeNotSelectable) }
                             }.getOrDefault(names)
@@ -66,7 +78,7 @@ class ProxyActivity : BaseActivity<ProxyDesign>() {
                             }
                         }
                         is ProxyDesign.Request.Reload -> {
-                            if (it.index < 0 || it.index >= names.size) return@onReceive
+                            if (!clashRunning || it.index < 0 || it.index >= names.size) return@onReceive
 
                             launch {
                                 val group = runCatching {

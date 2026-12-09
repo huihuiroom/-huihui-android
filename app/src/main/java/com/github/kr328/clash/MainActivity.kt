@@ -41,6 +41,8 @@ class MainActivity : BaseActivity<MainDesign>() {
 
         setContentDesign(design)
 
+        Remote.service.bind()
+        Remote.broadcasts.register()
         design.fetch()
 
         val ticker = ticker(TimeUnit.SECONDS.toMillis(1))
@@ -73,6 +75,7 @@ class MainActivity : BaseActivity<MainDesign>() {
                             }
 
                             Remote.service.bind()
+                            Remote.broadcasts.register()
                             startActivity(ProxyActivity::class.intent)
                         }
                         MainDesign.Request.OpenProfiles ->
@@ -139,8 +142,8 @@ class MainActivity : BaseActivity<MainDesign>() {
 
                     withContext(Dispatchers.Main) {
                         if (result.isSuccess) {
-                            design?.showToast("模式已切换", ToastDuration.Short)
                             design?.setMode(modes[which])
+                            design?.showToast("模式已切换", ToastDuration.Short)
                         } else {
                             design?.showToast("模式切换失败", ToastDuration.Short)
                         }
@@ -177,29 +180,29 @@ class MainActivity : BaseActivity<MainDesign>() {
             withClash { queryProviders() }
         }.getOrDefault(emptyList())
 
-        if (state != null) {
-            setMode(state.mode)
-        }
+        setMode(state?.mode ?: TunnelState.Mode.Rule)
         setHasProviders(providers.isNotEmpty())
 
-        withProfile {
-            setProfileName(queryActive()?.name)
-        }
+        runCatching {
+            withProfile { queryActive()?.name }
+        }.getOrNull()?.let { setProfileName(it) }
     }
 
     private suspend fun MainDesign.fetchTraffic() {
-        withClash {
-            setForwarded(queryTrafficTotal())
+        runCatching {
+            withClash {
+                setForwarded(queryTrafficTotal())
 
-            val trafficNow = queryTrafficNow()
-            val upload = (trafficNow ushr 32) and 0xFFFFFFFF
-            val download = trafficNow and 0xFFFFFFFF
-            design?.setTrafficNow(upload, download)
+                val trafficNow = queryTrafficNow()
+                val upload = (trafficNow ushr 32) and 0xFFFFFFFF
+                val download = trafficNow and 0xFFFFFFFF
+                design?.setTrafficNow(upload, download)
+            }
         }
     }
 
     private suspend fun MainDesign.startClash() {
-        val active = withProfile { queryActive() }
+        val active = runCatching { withProfile { queryActive() } }.getOrNull()
 
         if (active == null || !active.imported) {
             showToast(DesignR.string.no_profile_selected, ToastDuration.Long) {

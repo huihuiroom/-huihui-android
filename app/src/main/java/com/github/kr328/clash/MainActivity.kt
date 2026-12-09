@@ -129,11 +129,20 @@ class MainActivity : BaseActivity<MainDesign>() {
             .setTitle("切换模式")
             .setItems(labels) { _, which ->
                 launch {
-                    runCatching {
+                    val result = runCatching {
                         withClash {
                             val override = queryOverride(Clash.OverrideSlot.Session)
                             override.mode = modes[which]
                             patchOverride(Clash.OverrideSlot.Session, override)
+                        }
+                    }
+
+                    withContext(Dispatchers.Main) {
+                        if (result.isSuccess) {
+                            design?.showToast("模式已切换", ToastDuration.Short)
+                            design?.setMode(modes[which])
+                        } else {
+                            design?.showToast("模式切换失败", ToastDuration.Short)
                         }
                     }
                 }

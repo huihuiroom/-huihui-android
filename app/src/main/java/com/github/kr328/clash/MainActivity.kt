@@ -6,7 +6,6 @@ import android.content.pm.PackageManager
 import android.os.Build
 import android.os.Bundle
 import android.view.LayoutInflater
-import android.widget.Toast
 import androidx.activity.result.contract.ActivityResultContracts
 import androidx.activity.result.contract.ActivityResultContracts.RequestPermission
 import androidx.core.content.ContextCompat
@@ -65,7 +64,7 @@ class MainActivity : BaseActivity<MainDesign>() {
                         }
                         MainDesign.Request.OpenProxy -> {
                             if (!clashRunning) {
-                                Toast.makeText(this, "请先启动服务后再进入代理页", Toast.LENGTH_SHORT).show()
+                                design?.showToast("请先启动服务后再进入代理页", ToastDuration.Short)
                             }
                             startActivity(ProxyActivity::class.intent)
                         }
@@ -102,7 +101,7 @@ class MainActivity : BaseActivity<MainDesign>() {
 
     private fun showModeSwitchDialog() {
         if (!clashRunning) {
-            Toast.makeText(this, "请先启动服务后再切换模式", Toast.LENGTH_SHORT).show()
+            design?.showToast("请先启动服务后再切换模式", ToastDuration.Short)
             return
         }
 

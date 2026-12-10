@@ -31,8 +31,6 @@ import java.util.concurrent.TimeUnit
 import com.github.kr328.clash.design.R as DesignR
 
 class MainActivity : BaseActivity<MainDesign>() {
-    private var design: MainDesign? = null
-
     override suspend fun main() {
         showDisclaimer()
 

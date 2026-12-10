@@ -16,6 +16,9 @@ import java.util.concurrent.TimeUnit
 class Service(private val context: Application, val crashed: () -> Unit) {
     val remote = Resource<IRemoteService>()
 
+    val available: Boolean
+        get() = remote.available
+
     private val connection = object : ServiceConnection {
         private var lastCrashed: Long = -1
 

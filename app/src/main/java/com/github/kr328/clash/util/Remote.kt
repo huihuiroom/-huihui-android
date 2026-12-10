@@ -6,7 +6,6 @@ import com.github.kr328.clash.remote.Remote
 import com.github.kr328.clash.service.remote.IClashManager
 import com.github.kr328.clash.service.remote.IProfileManager
 import kotlinx.coroutines.Dispatchers
-import kotlinx.coroutines.TimeoutCancellationException
 import kotlinx.coroutines.withContext
 import kotlinx.coroutines.withTimeoutOrNull
 import kotlin.coroutines.CoroutineContext
@@ -33,12 +32,10 @@ suspend fun <T> withClash(
     while (true) {
         val remote = awaitRemote { Remote.service.remote.get() }
             ?: throw RemoteNotReadyException()
-        val client = remote.clash()
+        val client = remote.clash() ?: throw RemoteNotReadyException()
 
         try {
             return withContext(context) { client.block() }
-        } catch (e: TimeoutCancellationException) {
-            throw e
         } catch (e: DeadObjectException) {
             Log.w("Remote services panic")
 
@@ -54,12 +51,10 @@ suspend fun <T> withProfile(
     while (true) {
         val remote = awaitRemote { Remote.service.remote.get() }
             ?: throw RemoteNotReadyException()
-        val client = remote.profile()
+        val client = remote.profile() ?: throw RemoteNotReadyException()
 
         try {
             return withContext(context) { client.block() }
-        } catch (e: TimeoutCancellationException) {
-            throw e
         } catch (e: DeadObjectException) {
             Log.w("Remote services panic")
 

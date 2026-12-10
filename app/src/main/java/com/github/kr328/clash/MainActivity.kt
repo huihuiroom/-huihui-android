@@ -1,5 +1,6 @@
 package com.github.kr328.clash
 
+import android.app.AlertDialog
 import android.content.Intent
 import android.content.pm.PackageManager
 import android.os.Build

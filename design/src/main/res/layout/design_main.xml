@@ -228,12 +228,14 @@
                             android:layout_width="0dp"
                             android:layout_height="wrap_content"
                             android:layout_weight="1"
+                            android:alpha="@{clashRunning ? 1f : 0.45f}"
                             android:background="?attr/selectableItemBackground"
-                            android:clickable="true"
-                            android:focusable="true"
+                            android:clickable="@{clashRunning}"
+                            android:enabled="@{clashRunning}"
+                            android:focusable="@{clashRunning}"
                             android:gravity="center_vertical"
                             android:onClick="@{() -> self.request(Request.OpenProxy)}"
-                            android:orientation="horizontal" >
+                            android:orientation="horizontal">
 
                             <FrameLayout
                                 android:layout_width="36dp"
@@ -258,7 +260,7 @@
                                     android:layout_width="wrap_content"
                                     android:layout_height="wrap_content"
                                     android:text="代理"
-                                    android:textColor="#2F2440"
+                                    android:textColor="@{clashRunning ? #2F2440 : #8A7DA3}"
                                     android:textSize="15sp"
                                     android:textStyle="bold" />
 
@@ -294,7 +296,7 @@
                             android:focusable="true"
                             android:gravity="center_vertical"
                             android:onClick="@{() -> self.request(Request.SwitchMode)}"
-                            android:orientation="horizontal" >
+                            android:orientation="horizontal">
 
                             <FrameLayout
                                 android:layout_width="36dp"
@@ -431,7 +433,6 @@
                                 <TextView
                                     android:layout_width="match_parent"
                                     android:layout_height="wrap_content"
-                                    android:layout_marginTop="4dp"
                                     android:text="连接记录"
                                     android:textColor="#8A7DA3"
                                     android:textSize="12sp" />
@@ -619,6 +620,7 @@
                     <View
                         android:layout_width="23dp"
                         android:layout_height="23dp"
+                        android:layout_gravity="center"
                         android:background="@drawable/ic_baseline_assignment" />
 
                     <TextView
@@ -643,6 +645,7 @@
                     <View
                         android:layout_width="23dp"
                         android:layout_height="23dp"
+                        android:layout_gravity="center"
                         android:background="@drawable/ic_baseline_settings" />
 
                     <TextView

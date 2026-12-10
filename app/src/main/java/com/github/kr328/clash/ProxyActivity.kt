@@ -167,13 +167,15 @@ class ProxyActivity : BaseActivity<ProxyDesign>() {
                             }
                             if (!remoteReady) return@onReceive
 
+                            val selectedMode = it.mode ?: return@onReceive
+
                             design.showModeSwitchTips()
 
                             runCatching {
                                 withClash {
                                     val o = queryOverride(Clash.OverrideSlot.Session)
 
-                                    o.mode = it.mode
+                                    o.mode = selectedMode
 
                                     patchOverride(Clash.OverrideSlot.Session, o)
                                 }

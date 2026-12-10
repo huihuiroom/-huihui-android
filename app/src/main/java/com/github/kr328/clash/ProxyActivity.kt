@@ -7,6 +7,7 @@ import com.github.kr328.clash.design.model.ProxyState
 import com.github.kr328.clash.design.ui.ToastDuration
 import com.github.kr328.clash.util.remoteReady
 import com.github.kr328.clash.util.withClash
+import kotlinx.coroutines.delay
 import kotlinx.coroutines.isActive
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.selects.select
@@ -17,14 +18,26 @@ class ProxyActivity : BaseActivity<ProxyDesign>() {
     private fun serviceReady(): Boolean = clashRunning && remoteReady
 
     override suspend fun main() {
-        val mode = if (serviceReady()) {
+        var ready = serviceReady()
+
+        if (clashRunning && !ready) {
+            repeat(10) {
+                delay(150)
+
+                ready = serviceReady()
+
+                if (ready) return@repeat
+            }
+        }
+
+        val mode = if (ready) {
             runCatching {
                 withClash { queryOverride(Clash.OverrideSlot.Session).mode }
             }.getOrNull()
         } else {
             null
         }
-        val names = if (serviceReady()) {
+        val names = if (ready) {
             runCatching {
                 withClash { queryProxyGroupNames(uiStore.proxyExcludeNotSelectable) }
             }.getOrDefault(emptyList())
@@ -44,7 +57,7 @@ class ProxyActivity : BaseActivity<ProxyDesign>() {
 
         setContentDesign(design)
 
-        if (serviceReady()) {
+        if (ready) {
             design.requests.send(ProxyDesign.Request.ReloadAll)
         }
 

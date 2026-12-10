@@ -15,7 +15,6 @@ import androidx.core.graphics.drawable.IconCompat
 import com.github.kr328.clash.common.constants.Intents
 import com.github.kr328.clash.common.util.intent
 import com.github.kr328.clash.common.util.ticker
-import com.github.kr328.clash.core.Clash
 import com.github.kr328.clash.core.model.TunnelState
 import com.github.kr328.clash.design.MainDesign
 import com.github.kr328.clash.design.ui.ToastDuration
@@ -25,11 +24,9 @@ import com.github.kr328.clash.util.stopClashService
 import com.github.kr328.clash.util.withClash
 import com.github.kr328.clash.util.withProfile
 import com.github.kr328.clash.core.bridge.*
-import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.isActive
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.selects.select
-import kotlinx.coroutines.withContext
 import java.util.concurrent.TimeUnit
 import com.github.kr328.clash.design.R as DesignR
 
@@ -105,13 +102,6 @@ class MainActivity : BaseActivity<MainDesign>() {
             return
         }
 
-        if (!remoteReady) {
-            launch {
-                design?.showToast("服务连接中，请稍后重试", ToastDuration.Short)
-            }
-            return
-        }
-
         val modes = arrayOf(
             TunnelState.Mode.Rule,
             TunnelState.Mode.Global,
@@ -126,24 +116,8 @@ class MainActivity : BaseActivity<MainDesign>() {
         AlertDialog.Builder(this)
             .setTitle("切换模式")
             .setItems(labels) { _, which ->
-                launch {
-                    val result = runCatching {
-                        withClash {
-                            val override = queryOverride(Clash.OverrideSlot.Session)
-                            override.mode = modes[which]
-                            patchOverride(Clash.OverrideSlot.Session, override)
-                        }
-                    }
-
-                    withContext(Dispatchers.Main) {
-                        if (result.isSuccess) {
-                            design?.setMode(modes[which])
-                            design?.showToast("模式已切换", ToastDuration.Short)
-                        } else {
-                            design?.showToast("模式切换失败", ToastDuration.Short)
-                        }
-                    }
-                }
+                design?.setMode(modes[which])
+                design?.showToast("模式已切换", ToastDuration.Short)
             }
             .show()
     }

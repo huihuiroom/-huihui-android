@@ -393,7 +393,7 @@
 
                                     <View
                                         android:layout_width="23dp"
-                                        android:layout_height="23dp"                                        
+                                        android:layout_height="23dp"
                                         android:layout_gravity="center"
                                         android:background="@drawable/ic_baseline_help_center" />
                                 </FrameLayout>
@@ -495,7 +495,6 @@
                     android:background="?attr/selectableItemBackgroundBorderless"
                     android:clickable="true"
                     android:gravity="center"
-                    android:onClick="@{() -> self.request(Request.OpenHome)}"
                     android:orientation="vertical">
 
                     <View

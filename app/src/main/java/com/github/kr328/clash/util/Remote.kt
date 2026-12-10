@@ -17,7 +17,7 @@ private class RemoteNotReadyException : IllegalStateException("Remote service is
 val remoteReady: Boolean
     get() = Remote.service.available
 
-private suspend fun <T> awaitRemote(block: () -> T): T? {
+private suspend fun <T> awaitRemote(block: suspend () -> T): T? {
     if (!remoteReady) return null
 
     return withTimeoutOrNull(REMOTE_WAIT_MS) {

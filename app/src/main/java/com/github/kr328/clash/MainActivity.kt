@@ -25,21 +25,23 @@ import com.github.kr328.clash.util.withClash
 import com.github.kr328.clash.util.withProfile
 import com.github.kr328.clash.core.bridge.*
 import kotlinx.coroutines.isActive
-import kotlinx.coroutines.launch
 import kotlinx.coroutines.selects.select
 import kotlinx.coroutines.withContext
 import java.util.concurrent.TimeUnit
 import com.github.kr328.clash.design.R as DesignR
 
 class MainActivity : BaseActivity<MainDesign>() {
+    private var design: MainDesign? = null
+
     override suspend fun main() {
         showDisclaimer()
 
-        val design = MainDesign(this)
+        val current = MainDesign(this)
 
-        setContentDesign(design)
+        design = current
+        setContentDesign(current)
 
-        design.fetch()
+        current.fetch()
 
         val ticker = ticker(TimeUnit.SECONDS.toMillis(1))
 
@@ -50,23 +52,23 @@ class MainActivity : BaseActivity<MainDesign>() {
                         Event.ActivityStart,
                         Event.ServiceRecreated,
                         Event.ClashStop, Event.ClashStart,
-                        Event.ProfileLoaded, Event.ProfileChanged -> design.fetch()
+                        Event.ProfileLoaded, Event.ProfileChanged -> current.fetch()
                         else -> Unit
                     }
                 }
-                design.requests.onReceive {
+                current.requests.onReceive {
                     when (it) {
                         MainDesign.Request.ToggleStatus -> {
                             if (clashRunning)
                                 stopClashService()
                             else
-                                design.startClash()
+                                current.startClash()
                         }
                         MainDesign.Request.OpenProxy -> {
                             if (clashRunning) {
                                 startActivity(ProxyActivity::class.intent)
                             } else {
-                                design.showToast("请先启动服务", ToastDuration.Short)
+                                current.showToast("请先启动服务", ToastDuration.Short)
                             }
                         }
                         MainDesign.Request.OpenProfiles ->
@@ -85,13 +87,13 @@ class MainActivity : BaseActivity<MainDesign>() {
                         MainDesign.Request.OpenHelp ->
                             startActivity(HelpActivity::class.intent)
                         MainDesign.Request.OpenAbout ->
-                            design.showAbout(queryAppVersionName())
+                            current.showAbout(queryAppVersionName())
                         else -> Unit
                     }
                 }
                 if (clashRunning && remoteReady) {
                     ticker.onReceive {
-                        design.fetchTraffic()
+                        current.fetchTraffic()
                     }
                 }
             }

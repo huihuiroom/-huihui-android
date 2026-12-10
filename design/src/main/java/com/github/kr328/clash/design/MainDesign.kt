@@ -7,9 +7,7 @@ import android.view.View
 import android.widget.EditText
 import androidx.appcompat.app.AlertDialog
 import com.github.kr328.clash.core.model.TunnelState
-import com.github.kr328.clash.core.util.trafficDownload
 import com.github.kr328.clash.core.util.trafficTotal
-import com.github.kr328.clash.core.util.trafficUpload
 import com.github.kr328.clash.design.databinding.DesignAboutBinding
 import com.github.kr328.clash.design.databinding.DesignMainBinding
 import com.github.kr328.clash.design.databinding.DialogDonationBinding
@@ -28,8 +26,6 @@ class MainDesign(context: Context) : Design<MainDesign.Request>(context) {
         OpenSettings,
         OpenHelp,
         OpenAbout,
-        OpenHome,
-        SwitchMode,
     }
 
     private val binding = DesignMainBinding
@@ -56,20 +52,13 @@ class MainDesign(context: Context) : Design<MainDesign.Request>(context) {
         }
     }
 
-    suspend fun setTrafficNow(upload: Long, download: Long) {
-        withContext(Dispatchers.Main) {
-            binding.uploadText = upload.trafficUpload()
-            binding.downloadText = download.trafficDownload()
-        }
-    }
-
     suspend fun setMode(mode: TunnelState.Mode) {
         withContext(Dispatchers.Main) {
             binding.mode = when (mode) {
                 TunnelState.Mode.Direct -> context.getString(R.string.direct_mode)
                 TunnelState.Mode.Global -> context.getString(R.string.global_mode)
                 TunnelState.Mode.Rule -> context.getString(R.string.rule_mode)
-                else -> context.getString(R.string.rule_mode)
+                TunnelState.Mode.Script -> context.getString(R.string.rule_mode)
             }
         }
     }
@@ -146,8 +135,6 @@ class MainDesign(context: Context) : Design<MainDesign.Request>(context) {
 
     init {
         binding.self = this
-        binding.uploadText = "0 B"
-        binding.downloadText = "0 B"
         binding.mode = context.getString(R.string.rule_mode)
     }
 

@@ -140,6 +140,8 @@ class MainActivity : BaseActivity<MainDesign>() {
     private suspend fun MainDesign.fetchTraffic() {
         if (!remoteReady) return
 
+        val current = design ?: return
+
         runCatching {
             withClash {
                 setForwarded(queryTrafficTotal())
@@ -147,7 +149,7 @@ class MainActivity : BaseActivity<MainDesign>() {
                 val trafficNow = queryTrafficNow()
                 val upload = (trafficNow ushr 32) and 0xFFFFFFFF
                 val download = trafficNow and 0xFFFFFFFF
-                design?.setTrafficNow(upload, download)
+                current.setTrafficNow(upload, download)
             }
         }
     }

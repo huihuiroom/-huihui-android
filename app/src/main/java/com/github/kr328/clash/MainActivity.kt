@@ -201,11 +201,6 @@ class MainActivity : BaseActivity<MainDesign>() {
     }
 
     private suspend fun MainDesign.startClash() {
-        if (!remoteReady) {
-            showToast(DesignR.string.unable_to_start_vpn, ToastDuration.Long)
-            return
-        }
-
         val active = runCatching { withProfile { queryActive() } }.getOrNull()
 
         if (active == null || !active.imported) {

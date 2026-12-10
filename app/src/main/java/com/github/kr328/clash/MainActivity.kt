@@ -24,9 +24,11 @@ import com.github.kr328.clash.util.stopClashService
 import com.github.kr328.clash.util.withClash
 import com.github.kr328.clash.util.withProfile
 import com.github.kr328.clash.core.bridge.*
+import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.isActive
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.selects.select
+import kotlinx.coroutines.withContext
 import java.util.concurrent.TimeUnit
 import com.github.kr328.clash.design.R as DesignR
 
@@ -116,8 +118,12 @@ class MainActivity : BaseActivity<MainDesign>() {
         AlertDialog.Builder(this)
             .setTitle("切换模式")
             .setItems(labels) { _, which ->
-                design?.setMode(modes[which])
-                design?.showToast("模式已切换", ToastDuration.Short)
+                launch {
+                    withContext(Dispatchers.Main) {
+                        design?.setMode(modes[which])
+                        design?.showToast("模式已切换", ToastDuration.Short)
+                    }
+                }
             }
             .show()
     }

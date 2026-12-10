@@ -1,6 +1,5 @@
 package com.github.kr328.clash
 
-import android.app.AlertDialog
 import android.content.Intent
 import android.content.pm.PackageManager
 import android.os.Build
@@ -24,7 +23,6 @@ import com.github.kr328.clash.util.stopClashService
 import com.github.kr328.clash.util.withClash
 import com.github.kr328.clash.util.withProfile
 import com.github.kr328.clash.core.bridge.*
-import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.isActive
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.selects.select
@@ -87,8 +85,6 @@ class MainActivity : BaseActivity<MainDesign>() {
                             startActivity(HelpActivity::class.intent)
                         MainDesign.Request.OpenAbout ->
                             design.showAbout(queryAppVersionName())
-                        MainDesign.Request.OpenHome -> Unit
-                        MainDesign.Request.SwitchMode -> showModeSwitchDialog()
                         else -> Unit
                     }
                 }
@@ -99,38 +95,6 @@ class MainActivity : BaseActivity<MainDesign>() {
                 }
             }
         }
-    }
-
-    private fun showModeSwitchDialog() {
-        if (!clashRunning) {
-            launch {
-                design?.showToast("请先启动服务", ToastDuration.Short)
-            }
-            return
-        }
-
-        val modes = arrayOf(
-            TunnelState.Mode.Rule,
-            TunnelState.Mode.Global,
-            TunnelState.Mode.Direct
-        )
-        val labels = arrayOf(
-            getString(DesignR.string.rule_mode),
-            getString(DesignR.string.global_mode),
-            getString(DesignR.string.direct_mode)
-        )
-
-        AlertDialog.Builder(this)
-            .setTitle("切换模式")
-            .setItems(labels) { _, which ->
-                launch {
-                    withContext(Dispatchers.Main) {
-                        design?.setMode(modes[which])
-                        design?.showToast("模式已切换", ToastDuration.Short)
-                    }
-                }
-            }
-            .show()
     }
 
     private fun showDisclaimer() {

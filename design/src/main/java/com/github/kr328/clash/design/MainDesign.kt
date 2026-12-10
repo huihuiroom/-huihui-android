@@ -7,7 +7,9 @@ import android.view.View
 import android.widget.EditText
 import androidx.appcompat.app.AlertDialog
 import com.github.kr328.clash.core.model.TunnelState
+import com.github.kr328.clash.core.util.trafficDownload
 import com.github.kr328.clash.core.util.trafficTotal
+import com.github.kr328.clash.core.util.trafficUpload
 import com.github.kr328.clash.design.databinding.DesignAboutBinding
 import com.github.kr328.clash.design.databinding.DesignMainBinding
 import com.github.kr328.clash.design.databinding.DialogDonationBinding
@@ -49,6 +51,13 @@ class MainDesign(context: Context) : Design<MainDesign.Request>(context) {
     suspend fun setForwarded(value: Long) {
         withContext(Dispatchers.Main) {
             binding.forwarded = value.trafficTotal()
+        }
+    }
+
+    suspend fun setTrafficNow(upload: Long, download: Long) {
+        withContext(Dispatchers.Main) {
+            binding.uploadText = upload.trafficUpload()
+            binding.downloadText = download.trafficDownload()
         }
     }
 
@@ -135,6 +144,8 @@ class MainDesign(context: Context) : Design<MainDesign.Request>(context) {
 
     init {
         binding.self = this
+        binding.uploadText = "0 B"
+        binding.downloadText = "0 B"
         binding.mode = context.getString(R.string.rule_mode)
     }
 

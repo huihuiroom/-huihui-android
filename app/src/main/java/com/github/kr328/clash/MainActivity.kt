@@ -63,8 +63,13 @@ class MainActivity : BaseActivity<MainDesign>() {
                             else
                                 design.startClash()
                         }
-                        MainDesign.Request.OpenProxy ->
-                            startActivity(ProxyActivity::class.intent)
+                        MainDesign.Request.OpenProxy -> {
+                            if (clashRunning) {
+                                startActivity(ProxyActivity::class.intent)
+                            } else {
+                                design.showToast("请先启动服务", ToastDuration.Short)
+                            }
+                        }
                         MainDesign.Request.OpenProfiles ->
                             startActivity(ProfilesActivity::class.intent)
                         MainDesign.Request.OpenProviders ->

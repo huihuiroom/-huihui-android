@@ -5,6 +5,7 @@ import com.github.kr328.clash.core.Clash
 import com.github.kr328.clash.design.ProxyDesign
 import com.github.kr328.clash.design.model.ProxyState
 import com.github.kr328.clash.design.ui.ToastDuration
+import com.github.kr328.clash.util.remoteReady
 import com.github.kr328.clash.util.withClash
 import kotlinx.coroutines.isActive
 import kotlinx.coroutines.launch
@@ -13,15 +14,17 @@ import kotlinx.coroutines.sync.Semaphore
 import kotlinx.coroutines.sync.withPermit
 
 class ProxyActivity : BaseActivity<ProxyDesign>() {
+    private fun serviceReady(): Boolean = clashRunning && remoteReady
+
     override suspend fun main() {
-        val mode = if (clashRunning) {
+        val mode = if (serviceReady()) {
             runCatching {
                 withClash { queryOverride(Clash.OverrideSlot.Session).mode }
             }.getOrNull()
         } else {
             null
         }
-        val names = if (clashRunning) {
+        val names = if (serviceReady()) {
             runCatching {
                 withClash { queryProxyGroupNames(uiStore.proxyExcludeNotSelectable) }
             }.getOrDefault(emptyList())
@@ -41,7 +44,7 @@ class ProxyActivity : BaseActivity<ProxyDesign>() {
 
         setContentDesign(design)
 
-        if (clashRunning) {
+        if (serviceReady()) {
             design.requests.send(ProxyDesign.Request.ReloadAll)
         }
 
@@ -50,7 +53,7 @@ class ProxyActivity : BaseActivity<ProxyDesign>() {
                 events.onReceive {
                     when (it) {
                         Event.ProfileLoaded -> {
-                            if (!clashRunning) return@onReceive
+                            if (!serviceReady()) return@onReceive
 
                             val newNames = runCatching {
                                 withClash { queryProxyGroupNames(uiStore.proxyExcludeNotSelectable) }
@@ -78,7 +81,7 @@ class ProxyActivity : BaseActivity<ProxyDesign>() {
                             }
                         }
                         is ProxyDesign.Request.Reload -> {
-                            if (!clashRunning || it.index < 0 || it.index >= names.size) return@onReceive
+                            if (!serviceReady() || it.index < 0 || it.index >= names.size) return@onReceive
 
                             launch {
                                 val group = runCatching {
@@ -111,6 +114,7 @@ class ProxyActivity : BaseActivity<ProxyDesign>() {
                                 }
                                 return@onReceive
                             }
+                            if (!remoteReady || it.index < 0 || it.index >= names.size) return@onReceive
 
                             runCatching {
                                 withClash {
@@ -129,6 +133,7 @@ class ProxyActivity : BaseActivity<ProxyDesign>() {
                                 }
                                 return@onReceive
                             }
+                            if (!remoteReady || it.index < 0 || it.index >= names.size) return@onReceive
 
                             launch {
                                 runCatching {
@@ -147,6 +152,7 @@ class ProxyActivity : BaseActivity<ProxyDesign>() {
                                 }
                                 return@onReceive
                             }
+                            if (!remoteReady) return@onReceive
 
                             design.showModeSwitchTips()
 

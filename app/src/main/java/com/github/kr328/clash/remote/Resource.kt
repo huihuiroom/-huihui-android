@@ -12,6 +12,9 @@ class Resource<T> {
 
     private var value: T? = null
 
+    val available: Boolean
+        get() = value != null
+
     suspend fun get(): T {
         return suspendCancellableCoroutine { ctx ->
             val callback = object : Callback<T> {
